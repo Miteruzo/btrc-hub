@@ -3,7 +3,7 @@ class NicoTagRelation < ApplicationRecord
   belongs_to :tag, class_name: 'Tag', foreign_key: 'tag_id'
 
   validates :nico_tag_id, presence: true
-  validates :tag_id, prosence: true
+  validates :tag_id, presence: true
 
   validate :nico_tag_must_be_nico
 
