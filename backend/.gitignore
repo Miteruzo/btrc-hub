@@ -30,3 +30,9 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+/config/credentials.yml.enc
+/config/credentials/*
+/config/database.yml
+
+/config/credentials/production.key
