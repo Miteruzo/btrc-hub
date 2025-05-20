@@ -10,7 +10,7 @@ class NicoTagRelation < ApplicationRecord
   private
 
   def nico_tag_must_be_nico
-    if nico_tag && nico_tag.category != :nico
+    if nico_tag && nico_tag.category != 'nico'
       errors.add :nico_tag_id, 'タグのカテゴリがニコニコである必要があります．'
     end
   end
