@@ -7,16 +7,20 @@ import { API_BASE_URL } from '../config'
 const TagSearch: React.FC = () => {
   const navigate = useNavigate ()
   const location = useLocation ()
-  const query = new URLSearchParams (location.search)
-  const tagsQuery = query.get ('tags') ?? ''
 
-  const [search, setSearch] = useState (tagsQuery)
+  const [search, setSearch] = useState ('')
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && search.length > 0)
       navigate (`/posts?${ (new URLSearchParams ({ tags: search })).toString () }`,
                 { replace: true })
   }
+
+  useEffect (() => {
+    const query = new URLSearchParams (location.search)
+    const tagsQuery = query.get ('tags') ?? ''
+    setSearch (tagsQuery)
+  }, [location.search])
 
   return (
     <input
