@@ -61,7 +61,12 @@ Rails.application.routes.draw do
   resources :tags
   resources :user_ips
   resources :user_post_views
-  resources :users
+  resources :users, only: [:create] do
+    collection do
+      post :verify
+      get :me
+    end
+  end
   resources :wiki_pages
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
