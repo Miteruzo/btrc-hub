@@ -24,7 +24,10 @@ class PostsController < ApplicationController
   # GET /posts/1
   def show
     @post = Post.includes(:tags).find(params[:id])
-    render json: @post.as_json(include: { tags: { only: [:id, :name, :category] } })
+    viewed = current_user&.viewed?(@post)
+    render json: (@post
+                  .as_json(include: { tags: { only: [:id, :name, :category] } })
+                  .merge(viewed: viewed))
   end
 
   # POST /posts
@@ -36,6 +39,20 @@ class PostsController < ApplicationController
     else
       render json: @post.errors, status: :unprocessable_entity
     end
+  end
+
+  def viewed
+    return head :unauthorized unless current_user
+
+    current_user.viewed_posts << Post.find(params[:id])
+    head :no_content
+  end
+
+  def unviewed
+    return head :unauthorized unless current_user
+
+    current_user.viewed_posts.delete(Post.find(params[:id]))
+    head :no_content
   end
 
   # PATCH/PUT /posts/1

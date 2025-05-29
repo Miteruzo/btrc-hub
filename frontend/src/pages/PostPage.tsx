@@ -11,7 +11,8 @@ type Post = { id:         number
               url:        string
               title:      string
               thumbnail:  string
-              tags:       Tag[] }
+              tags:       Tag[]
+              viewed:     boolean }
 
 type Props = { posts:     Post[]
                setPosts:  (posts: Post[]) => void }
