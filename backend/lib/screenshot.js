@@ -11,7 +11,7 @@ void (async () => {
 
   const page = await browser.newPage ()
   await page.setViewport ({ width: 960, height: 960 })
-  await page.goto (url, { waitUntil: 'networkidle2', timeout: 10000 })
+  await page.goto (url, { waitUntil: 'networkidle2', timeout: 15000 })
 
   await page.screenshot ({ path: output })
   await browser.close ()
