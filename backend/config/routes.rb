@@ -54,6 +54,7 @@ Rails.application.routes.draw do
   get "ip_addresses/destroy"
   get 'preview/title', to: 'preview#title'
   get 'preview/thumbnail', to: 'preview#thumbnail'
+  get '/wiki/edit/:tag', to: 'wiki_proxy#edit'
   root 'home#index'
 
   resources :posts
