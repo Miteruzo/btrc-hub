@@ -36,9 +36,6 @@ class PostsController < ApplicationController
 
   # POST /posts
   def create
-    logger.info ">>> thumbnail: #{params[:thumbnail]&.content_type}"
-logger.info ">>> filename: #{params[:thumbnail]&.original_filename}"
-
     return head :unauthorized unless current_user
     return head :forbidden unless ['admin', 'member'].include?(current_user.role)
 

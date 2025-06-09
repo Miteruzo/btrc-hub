@@ -20,3 +20,6 @@ const WikiPage = () => {
 
   return <WikiEditor value={text} onChange={setText} onSave={save} />
 }
+
+
+export default WikiPage
