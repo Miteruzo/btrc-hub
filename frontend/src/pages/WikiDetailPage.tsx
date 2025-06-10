@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import axios from 'axios'
 import { API_BASE_URL } from '@/config'
@@ -8,10 +8,19 @@ import { API_BASE_URL } from '@/config'
 const WikiDetailPage = () => {
   const { name } = useParams ()
 
+  const navigate = useNavigate ()
+
   const [markdown, setMarkdown] = useState<string | null> (null)
 
   useEffect (() => {
-    void (axios.get (`${ API_BASE_URL }/wiki/${ encodeURIComponent (name) }`)
+    if (/^\d+$/.test (name))
+      {
+        void (axios.get (`${ API_BASE_URL }/wiki/${ name }`)
+              .then (res => navigate (`/wiki/${ res.data.title }`, { replace: true })))
+        return
+      }
+
+    void (axios.get (`${ API_BASE_URL }/wiki/title/${ encodeURIComponent (name) }`)
           .then (res => setMarkdown (res.data))
           .catch (() => setMarkdown (null)))
   }, [name])

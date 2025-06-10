@@ -20,7 +20,8 @@ Rails.application.routes.draw do
   delete 'posts/:id/viewed', to: 'posts#unviewed'
   get 'preview/title', to: 'preview#title'
   get 'preview/thumbnail', to: 'preview#thumbnail'
-  get 'wiki/:title', to: 'wiki_pages#show'
+  get 'wiki/title/:title', to: 'wiki_pages#show_by_title'
+  get 'wiki/:id', to: 'wiki_pages#show'
   post 'wiki', to: 'wiki_pages#create'
   put 'wiki/:id', to: 'wiki_pages#update'
 
