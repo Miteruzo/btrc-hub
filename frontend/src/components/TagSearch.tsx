@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { API_BASE_URL } from '../config'
+import { API_BASE_URL } from '@/config'
 import TagSearchBox from './TagSearchBox'
 
-type Tag = { id:        number
-             name:      string
-             category:  string
-             count?:    number }
+import type { Tag } from '@/types'
 
 
 const TagSearch: React.FC = () => {

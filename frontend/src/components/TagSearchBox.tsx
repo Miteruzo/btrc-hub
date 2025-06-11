@@ -3,10 +3,7 @@ import axios from 'axios'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { API_BASE_URL } from '../config'
 
-type Tag = { id:        number
-             name:      string
-             category:  string
-             count?:    number }
+import type { Tag } from '@/types'
 
 type Props = { suggestions: Tag[]
                activeIndex: number

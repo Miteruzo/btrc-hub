@@ -4,21 +4,9 @@ import { Link, useParams } from 'react-router-dom'
 import { API_BASE_URL } from '../config'
 import TagSearch from './TagSearch'
 
-type Tag = { id:        number
-             name:      string
-             category:  string }
+import type { Post, Tag } from '@/types'
 
 type TagByCategory = { [key: string]: Tag[] }
-
-type OriginalTag = { id:        number
-                     name:      string
-                     category:  string }
-
-type Post = { id:         number
-              url:        string
-              title:      string
-              thumbnail:  string
-              tags:       Tag[] }
 
 type Props = { posts:     Post[]
                setPosts:  (posts: Post[]) => void }

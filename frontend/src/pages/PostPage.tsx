@@ -1,18 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import axios from 'axios'
-import { API_BASE_URL, SITE_TITLE } from '../config'
+import { API_BASE_URL, SITE_TITLE } from '@/config'
 
-type Tag = { id:        number
-             name:      string
-             category:  string }
-
-type Post = { id:         number
-              url:        string
-              title:      string
-              thumbnail:  string
-              tags:       Tag[]
-              viewed:     boolean }
+import type { Post, Tag } from '@/types'
 
 type Props = { posts:     Post[]
                setPosts:  (posts: Post[]) => void }

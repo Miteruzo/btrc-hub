@@ -10,9 +10,7 @@ import MarkdownIt from 'markdown-it'
 import MdEditor from 'react-markdown-editor-lite'
 import 'react-markdown-editor-lite/lib/index.css'
 
-type Tag = { id:        number
-             name:      string
-             category:  string }
+import type { Tag } from '@/types'
 
 const mdParser = new MarkdownIt
 

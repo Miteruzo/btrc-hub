@@ -6,18 +6,10 @@ import { Input } from '@/components/ui/input'
 import { toast } from '@/components/ui/use-toast'
 import axios from 'axios'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { API_BASE_URL } from '../config'
+import { API_BASE_URL } from '@/config'
 import { camelizeKeys } from 'humps'
 
-type Tag = { id:        number
-             name:      string
-             category:  string
-             count?:    number }
-
-type User = { id:               number
-              name:             string | null
-              inheritanceCode:  string
-              role:             string }
+import type { Tag, User } from '@/types'
 
 type Props = { visible:         boolean
                onVisibleChange: (visible: boolean) => void
