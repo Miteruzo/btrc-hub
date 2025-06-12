@@ -2,15 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import axios from 'axios'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
+import TagSidebar from '@/components/TagSidebar'
+import MainArea from '@/components/layout/MainArea'
 
 import type { Post, Tag } from '@/types'
 
-type Props = { posts:     Post[]
-               setPosts:  (posts: Post[]) => void }
 
-
-const PostPage = (props: Props) => {
-  const { posts, setPosts } = props
+export default () => {
+  const [posts, setPosts] = useState<Post[]> ([])
 
   const location = useLocation ()
   const query = new URLSearchParams (location.search)
@@ -42,17 +41,19 @@ const PostPage = (props: Props) => {
   }, [location.search])
 
   return (
-      <div className="flex flex-wrap gap-4 p-4">
-        {posts.map (post => (
-          <Link to={`/posts/${ post.id }`}
-                key={post.id}
-                className="w-40 h-40 overflow-hidden rounded-lg shadow-md hover:shadow-lg">
-            <img src={post.thumbnail ?? post.thumbnail_base}
-                 className="object-none w-full h-full" />
-          </Link>
-        ))}
-      </div>)
+      <>
+        <TagSidebar posts={posts} />
+        <MainArea>
+          <div className="flex flex-wrap gap-4 p-4">
+            {posts.map (post => (
+              <Link to={`/posts/${ post.id }`}
+                    key={post.id}
+                    className="w-40 h-40 overflow-hidden rounded-lg shadow-md hover:shadow-lg">
+                <img src={post.thumbnail ?? post.thumbnail_base}
+                     className="object-none w-full h-full" />
+              </Link>
+            ))}
+          </div>
+        </MainArea>
+      </>)
 }
-
-
-export default PostPage

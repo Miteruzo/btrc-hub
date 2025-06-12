@@ -1,32 +1,33 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import axios from 'axios'
-import { API_BASE_URL, SITE_TITLE } from '../config'
-import NicoViewer from '../components/NicoViewer'
+import { API_BASE_URL, SITE_TITLE } from '@/config'
+import NicoViewer from '@/components/NicoViewer'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
 import { cn } from '@/lib/utils'
+import MainArea from '@/components/layout/MainArea'
+import TagDetailSidebar from '@/components/TagDetailSidebar'
 
 import type { Post, Tag } from '@/types'
 
-type Props = { posts:     Post[]
-               setPosts:  (posts: Post[]) => void }
 
-
-const PostDetailPage = ({ posts, setPosts }: Props) => {
+const PostDetailPage = () => {
   const { id } = useParams ()
+
+  const [post, setPost] = useState<Post | null> (null)
 
   const location = useLocation ()
 
   const changeViewedFlg = () => {
-    if (posts[0]?.viewed)
+    if (post?.viewed)
       {
         void (axios.delete (
                   `${ API_BASE_URL }/posts/${ id }/viewed`,
                   { headers: { 'X-Transfer-Code': localStorage.getItem ('user_code') || '' } })
-              .then (res => setPosts (([post]) => {
+              .then (res => setPost (post => {
                 post.viewed = false
-                return [post]
+                return post
               }))
               .catch (err => toast ({ title:        '失敗……',
                                       description:  '通信に失敗しました……' })))
@@ -37,9 +38,9 @@ const PostDetailPage = ({ posts, setPosts }: Props) => {
                   `${ API_BASE_URL }/posts/${ id }/viewed`,
                   { },
                   { headers: { 'X-Transfer-Code': localStorage.getItem ('user_code') || '' } })
-              .then (res => setPosts (([post]) => {
+              .then (res => setPost (post => {
                 post.viewed = true
-                return [post]
+                return post
               }))
               .catch (err => toast ({ title:        '失敗……',
                                       description:  '通信に失敗しました……' })))
@@ -51,40 +52,51 @@ const PostDetailPage = ({ posts, setPosts }: Props) => {
       return
     void (axios.get (`${ API_BASE_URL }/posts/${ id }`, { headers: {
               'X-Transfer-Code': localStorage.getItem ('user_code') || '' } })
-          .then (res => setPosts ([res.data]))
+          .then (res => setPost (res.data))
           .catch (err => console.error ('うんち!', err)))
   }, [id])
 
-  if (!(posts.length))
-    return <div>Loading...</div>
+  if (!(post))
+    return (
+        <>
+          <TagDetailSidebar post={null} />
+          <MainArea>Loading...</MainArea>
+        </>)
 
-  const post = posts[0]
+  if (post)
+    document.title = `${ post.title || post.url } | ${ SITE_TITLE }`
 
-  document.title = `${ post.title || post.url } | ${ SITE_TITLE }`
-
-  const url = new URL (post.url)
+  const url = post ? new URL (post.url) : undefined
 
   return (
-      <div className="p-4">
-        {(() => {
-          if (url.hostname.split ('.').slice (-2).join ('.') === 'nicovideo.jp')
-            {
-              return (
-                  <NicoViewer
-                    id={url.pathname.match (
-                          /(?<=\/watch\/)[a-zA-Z0-9]+?(?=\/|$)/)[0]}
-                    width="640"
-                    height="360" />)
-            }
-          else
-            return <img src={post.thumbnail} alt={post.url} className="mb-4 w-full" />
-        }) ()}
-        <Button onClick={changeViewedFlg}
-                className={cn ('text-white',
-                               posts[0]?.viewed ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-500 hover:bg-gray-600')}>
-          {posts[0]?.viewed ? '閲覧済' : '未閲覧'}
-        </Button>
-      </div>)
+      <>
+        <TagDetailSidebar post={post} />
+        <MainArea>
+          {post
+           ? (
+              <div className="p-4">
+                {(() => {
+                  if (url.hostname.split ('.').slice (-2).join ('.') === 'nicovideo.jp')
+                    {
+                      return (
+                          <NicoViewer
+                            id={url.pathname.match (
+                                  /(?<=\/watch\/)[a-zA-Z0-9]+?(?=\/|$)/)[0]}
+                            width="640"
+                            height="360" />)
+                    }
+                  else
+                    return <img src={post.thumbnail} alt={post.url} className="mb-4 w-full" />
+                }) ()}
+                <Button onClick={changeViewedFlg}
+                        className={cn ('text-white',
+                                       post.viewed ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-500 hover:bg-gray-600')}>
+                  {post.viewed ? '閲覧済' : '未閲覧'}
+                </Button>
+              </div>)
+           : 'Loading...'}
+        </MainArea>
+      </>)
 }
 
 

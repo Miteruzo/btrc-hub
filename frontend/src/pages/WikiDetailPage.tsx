@@ -3,9 +3,10 @@ import { Link, useParams, useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import axios from 'axios'
 import { API_BASE_URL } from '@/config'
+import MainArea from '@/components/layout/MainArea'
 
 
-const WikiDetailPage = () => {
+export default () => {
   const { name } = useParams ()
 
   const navigate = useNavigate ()
@@ -26,15 +27,14 @@ const WikiDetailPage = () => {
   }, [name])
 
   return (
-      <div className="prose mx-auto p-4">
-        <ReactMarkdown components={{ a: (
-            ({ href, children }) => (href?.startsWith ('/')
-                                     ? <Link to={href!}>{children}</Link>
-                                     : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>)) }}>
-          {markdown || `このページは存在しません。[新規作成してください](/wiki/new?title=${ name })。`}
-        </ReactMarkdown>
-      </div>)
+      <MainArea>
+        <div className="prose mx-auto p-4">
+          <ReactMarkdown components={{ a: (
+              ({ href, children }) => (href?.startsWith ('/')
+                                       ? <Link to={href!}>{children}</Link>
+                                       : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>)) }}>
+            {markdown || `このページは存在しません。[新規作成してください](/wiki/new?title=${ name })。`}
+          </ReactMarkdown>
+        </div>
+      </MainArea>)
 }
-
-
-export default WikiDetailPage
