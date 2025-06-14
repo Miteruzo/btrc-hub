@@ -1,4 +1,14 @@
 Rails.application.routes.draw do
+  get 'tags/autocomplete', to: 'tags#autocomplete'
+  post 'posts/:id/viewed', to: 'posts#viewed'
+  delete 'posts/:id/viewed', to: 'posts#unviewed'
+  get 'preview/title', to: 'preview#title'
+  get 'preview/thumbnail', to: 'preview#thumbnail'
+  get 'wiki/title/:title', to: 'wiki_pages#show_by_title'
+  get 'wiki/:id', to: 'wiki_pages#show'
+  post 'wiki', to: 'wiki_pages#create'
+  put 'wiki/:id', to: 'wiki_pages#update'
+
   resources :posts
   resources :ip_addresses
   resources :nico_tag_relations
@@ -14,16 +24,6 @@ Rails.application.routes.draw do
       get :me
     end
   end
-
-  get 'tags/autocomplete', to: 'tags#autocomplete'
-  post 'posts/:id/viewed', to: 'posts#viewed'
-  delete 'posts/:id/viewed', to: 'posts#unviewed'
-  get 'preview/title', to: 'preview#title'
-  get 'preview/thumbnail', to: 'preview#thumbnail'
-  get 'wiki/title/:title', to: 'wiki_pages#show_by_title'
-  get 'wiki/:id', to: 'wiki_pages#show'
-  post 'wiki', to: 'wiki_pages#create'
-  put 'wiki/:id', to: 'wiki_pages#update'
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
