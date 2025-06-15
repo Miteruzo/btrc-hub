@@ -24,7 +24,7 @@ export default ({ post }: Props) => {
     if (!(post))
       return
 
-    const fetchTags = async () => {
+    const fetchTags = () => {
       const tagsTmp: TagByCategory = { }
       for (const tag of post.tags)
         {
