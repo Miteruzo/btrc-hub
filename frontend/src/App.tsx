@@ -8,6 +8,7 @@ import PostPage from '@/pages/PostPage'
 import PostNewPage from '@/pages/PostNewPage'
 import PostDetailPage from '@/pages/PostDetailPage'
 import WikiNewPage from '@/pages/WikiNewPage'
+import WikiEditPage from '@/pages/WikiEditPage'
 import WikiDetailPage from '@/pages/WikiDetailPage'
 import { API_BASE_URL } from '@/config'
 import axios from 'axios'
@@ -62,7 +63,7 @@ export default () => {
                 <Route path="/tags/:tag" element={<TagPage />} />
                 <Route path="/wiki/:name" element={<WikiDetailPage />} />
                 <Route path="/wiki/new" element={<WikiNewPage />} />
-                {/* <Route path="/wiki/:id/edit" element={<WikiEditPage />} /> */}
+                <Route path="/wiki/:id/edit" element={<WikiEditPage />} />
               </Routes>
             </div>
           </div>

@@ -21,7 +21,7 @@ class WikiPage < ApplicationRecord
                     email:    'dummy@example.com' }
 
     if page
-      page.update(content, commit: commit_info)
+      wiki.update_page(page, id.to_s, :markdown, content, commit_info)
     else
       wiki.write_page(id.to_s, :markdown, content, commit_info)
     end

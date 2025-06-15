@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown'
 import axios from 'axios'
 import { API_BASE_URL } from '@/config'
 import MainArea from '@/components/layout/MainArea'
+import { WikiIdBus } from '@/lib/eventBus/WikiIdBus'
 
 
 export default () => {
@@ -22,7 +23,10 @@ export default () => {
       }
 
     void (axios.get (`${ API_BASE_URL }/wiki/title/${ encodeURIComponent (name) }`)
-          .then (res => setMarkdown (res.data))
+          .then (res => {
+            setMarkdown (res.data.body)
+            WikiIdBus.set (res.data.id)
+          })
           .catch (() => setMarkdown (null)))
   }, [name])
 
@@ -30,7 +34,7 @@ export default () => {
       <MainArea>
         <div className="prose mx-auto p-4">
           <ReactMarkdown components={{ a: (
-              ({ href, children }) => (href?.startsWith ('/')
+              ({ href, children }) => (['/', '.'].some (e => href?.startsWith (e))
                                        ? <Link to={href!}>{children}</Link>
                                        : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>)) }}>
             {markdown || `このページは存在しません。[新規作成してください](/wiki/new?title=${ name })。`}

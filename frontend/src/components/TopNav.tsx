@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import SettingsDialogue from './SettingsDialogue'
 import { Button } from './ui/button'
 import clsx from 'clsx'
+import { WikiIdBus } from '@/lib/eventBus/WikiIdBus'
 
 import type { User } from '@/types'
 
@@ -21,6 +22,7 @@ const TopNav: React.FC = ({ user, setUser }: Props) => {
 
   const [settingsVisible, setSettingsVisible] = useState (false)
   const [selectedMenu, setSelectedMenu] = useState<Menu> (Menu.None)
+  const [wikiId, setWikiId] = useState (WikiIdBus.get ())
 
   const MyLink = ({ to, title, menu, base }: { to:    string
                                                title: string
@@ -32,6 +34,8 @@ const TopNav: React.FC = ({ user, setUser }: Props) => {
                                       : 'px-2'))}>
         {title}
       </Link>)
+
+  useEffect (() => WikiIdBus.subscribe (setWikiId), [])
 
   useEffect (() => {
     if (location.pathname.startsWith ('/posts'))
@@ -90,8 +94,8 @@ const TopNav: React.FC = ({ user, setUser }: Props) => {
                       <>
                         <Separator />
                         <Link to={`/posts?tags=${ location.pathname.split ('/')[2] }`} className={subClass}>投稿</Link>
-                        <Link to={`/wiki/${ location.pathname.split ('/')[2] }/history`} className={subClass}>履歴</Link>
-                        <Link to={`/wiki/${ location.pathname.split ('/')[2] }/edit`} className={subClass}>編輯</Link>
+                        <Link to={`/wiki/${ wikiId || location.pathname.split ('/')[2] }/history`} className={subClass}>履歴</Link>
+                        <Link to={`/wiki/${ wikiId || location.pathname.split ('/')[2] }/edit`} className={subClass}>編輯</Link>
                       </>}
                 </div>)
           }
