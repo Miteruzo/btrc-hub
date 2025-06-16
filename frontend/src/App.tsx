@@ -7,6 +7,7 @@ import TagDetailSidebar from '@/components/TagDetailSidebar'
 import PostPage from '@/pages/PostPage'
 import PostNewPage from '@/pages/PostNewPage'
 import PostDetailPage from '@/pages/PostDetailPage'
+import WikiPage from '@/pages/WikiPage'
 import WikiNewPage from '@/pages/WikiNewPage'
 import WikiEditPage from '@/pages/WikiEditPage'
 import WikiDetailPage from '@/pages/WikiDetailPage'
@@ -61,6 +62,7 @@ export default () => {
                 <Route path="/posts/new" element={<PostNewPage />} />
                 <Route path="/posts/:id" element={<PostDetailPage user={user} />} />
                 <Route path="/tags/:tag" element={<TagPage />} />
+                <Route path="/wiki" element={<WikiPage />} />
                 <Route path="/wiki/:name" element={<WikiDetailPage />} />
                 <Route path="/wiki/new" element={<WikiNewPage />} />
                 <Route path="/wiki/:id/edit" element={<WikiEditPage />} />

@@ -27,18 +27,21 @@ export default () => {
             setMarkdown (res.data.body)
             WikiIdBus.set (res.data.id)
           })
-          .catch (() => setMarkdown (null)))
+          .catch (() => setMarkdown ('')))
   }, [name])
 
   return (
       <MainArea>
         <div className="prose mx-auto p-4">
-          <ReactMarkdown components={{ a: (
-              ({ href, children }) => (['/', '.'].some (e => href?.startsWith (e))
-                                       ? <Link to={href!}>{children}</Link>
-                                       : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>)) }}>
-            {markdown || `このページは存在しません。[新規作成してください](/wiki/new?title=${ name })。`}
-          </ReactMarkdown>
+          {markdown == null ? 'Loading...' : (
+              <>
+                <ReactMarkdown components={{ a: (
+                    ({ href, children }) => (['/', '.'].some (e => href?.startsWith (e))
+                                             ? <Link to={href!}>{children}</Link>
+                                             : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>)) }}>
+                  {markdown || `このページは存在しません。[新規作成してください](/wiki/new?title=${ name })。`}
+                </ReactMarkdown>
+              </>)}
         </div>
       </MainArea>)
 }

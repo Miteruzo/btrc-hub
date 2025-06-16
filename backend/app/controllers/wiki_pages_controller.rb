@@ -28,6 +28,7 @@ class WikiPagesController < ApplicationController
 
   def update
     return head :unauthorized unless current_user
+    return head :forbidden unless ['admin', 'member'].include?(current_user.role)
 
     wiki_page = WikiPage.find(params[:id])
     return head :not_found unless wiki_page
@@ -36,5 +37,16 @@ class WikiPagesController < ApplicationController
     wiki_page.set_body params[:body], user: current_user
     wiki_page.save!
     head :ok
+  end
+
+  def search
+    q = WikiPage.all
+
+    if params[:title].present?
+      title = params[:title].to_s.strip
+      q = q.where('title LIKE ?', "%#{ WikiPage.sanitize_sql_like(title) }%")
+    end
+
+    render json: q.limit(20)
   end
 end

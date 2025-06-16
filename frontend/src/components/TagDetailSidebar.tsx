@@ -4,10 +4,11 @@ import { Link, useParams } from 'react-router-dom'
 import { API_BASE_URL } from '@/config'
 import TagSearch from './TagSearch'
 import SidebarComponent from './layout/SidebarComponent'
+import { CATEGORIES } from '@/consts'
 
-import type { Post, Tag } from '@/types'
+import type { Category, Post, Tag } from '@/types'
 
-type TagByCategory = { [key: string]: Tag[] }
+type TagByCategory = { [key: Category]: Tag[] }
 
 type Props = { post: Post | null }
 
@@ -15,7 +16,7 @@ type Props = { post: Post | null }
 export default ({ post }: Props) => {
   const [tags, setTags] = useState<TagByCategory> ({ })
 
-  const categoryNames: { [key: string]: string } = {
+  const categoryNames: { [key: Category]: string } = {
       general:    '一般',
       deerjikist: 'ニジラー',
       nico:       'ニコニコタグ' }
@@ -43,7 +44,7 @@ export default ({ post }: Props) => {
   return (
       <SidebarComponent>
         <TagSearch />
-        {['general', 'deerjikist', 'nico'].map (cat => cat in tags && (
+        {CATEGORIES.map ((cat: Category) => cat in tags && (
             <>
               <h2>{categoryNames[cat]}</h2>
               <ul>

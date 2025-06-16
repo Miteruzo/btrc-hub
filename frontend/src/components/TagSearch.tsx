@@ -8,8 +8,8 @@ import type { Tag } from '@/types'
 
 
 const TagSearch: React.FC = () => {
-  const navigate = useNavigate ()
   const location = useLocation ()
+  const navigate = useNavigate ()
 
   const [search, setSearch] = useState ('')
   const [suggestions, setSuggestions] = useState<Tag[]> ([])
