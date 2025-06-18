@@ -22,4 +22,16 @@ export type User = {
     inheritanceCode:  string
     role:             UserRole }
 
+export type WikiPage = {
+    id:           number
+    title:        string
+    updated_at?:  string }
+
+export type WikiPageChange = {
+    sha:          string
+    wiki_page:    WikiPage
+    user:         User
+    change_type:  string
+    timestamp:    string }
+
 export type UserRole = typeof USER_ROLES[number]
