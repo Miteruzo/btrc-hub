@@ -33,9 +33,12 @@ export default () => {
           <tbody>
             {changes.map (change => (
                 <tr key={change.sha}>
-                  <td>差分</td>
+                  <td>{change.change_type === 'update' && (
+                      <Link>
+                        差分
+                      </Link>)}</td>
                   <td className="p-2">
-                    <Link to={`/wiki/${ encodeURIComponent (change.wiki_page.title) }`}
+                    <Link to={`/wiki/${ encodeURIComponent (change.wiki_page.title) }?version=${ change.sha }`}
                           className="text-blue-400 hover:underline">
                       {change.wiki_page.title}
                     </Link>
@@ -44,9 +47,12 @@ export default () => {
                     {(() => {
                       switch (change.change_type)
                       {
-                      case 'create':  return '新規'
-                      case 'update':  return '更新'
-                      case 'delete':  return '削除'
+                      case 'create':
+                        return '新規'
+                      case 'update':
+                        return '更新'
+                      case 'delete':
+                        return '削除'
                       }
                     }) ()}
                   </td>
