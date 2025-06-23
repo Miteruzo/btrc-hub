@@ -57,3 +57,5 @@ gem "image_processing", "~> 1.14"
 gem "nokogiri", "~> 1.18"
 
 gem 'gollum'
+
+gem 'diff-lcs'
