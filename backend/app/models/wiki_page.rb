@@ -20,6 +20,7 @@ class WikiPage < ApplicationRecord
     idx = vers.find_index { |ver| ver.id == @sha }
     @pred = vers[idx + 1]&.id
     @succ = idx.positive? ? vers[idx - 1].id : nil
+    @updated_at = vers[idx].authored_date
     @sha
   end
 
@@ -33,6 +34,10 @@ class WikiPage < ApplicationRecord
 
   def succ
     @succ
+  end
+
+  def updated_at
+    @updated_at
   end
 
   def body

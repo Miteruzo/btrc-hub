@@ -33,10 +33,12 @@ export default () => {
           <tbody>
             {changes.map (change => (
                 <tr key={change.sha}>
-                  <td>{change.change_type === 'update' && (
-                      <Link>
-                        差分
-                      </Link>)}</td>
+                  <td>
+                    {change.change_type === 'update' && (
+                        <Link to={`/wiki/${ change.wiki_page.id }/diff?from=${ change.pred }&to=${ change.sha }`}>
+                          差分
+                        </Link>)}
+                  </td>
                   <td className="p-2">
                     <Link to={`/wiki/${ encodeURIComponent (change.wiki_page.title) }?version=${ change.sha }`}
                           className="text-blue-400 hover:underline">
