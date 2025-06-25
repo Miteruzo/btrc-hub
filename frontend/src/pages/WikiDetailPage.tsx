@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Helmet } from 'react-helmet'
 import { Link, useLocation, useParams, useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import axios from 'axios'
-import { API_BASE_URL } from '@/config'
+import { API_BASE_URL, SITE_TITLE } from '@/config'
 import MainArea from '@/components/layout/MainArea'
 import { WikiIdBus } from '@/lib/eventBus/WikiIdBus'
 
@@ -38,6 +39,9 @@ export default () => {
 
   return (
       <MainArea>
+        <Helmet>
+          <title>{`${ title } Wiki | ${ SITE_TITLE }`}</title>
+        </Helmet>
         {(wikiPage && version) && (
             <div className="text-sm flex gap-3 items-center justify-center border border-gray-700 rounded px-2 py-1 mb-4">
               {wikiPage.pred ? (

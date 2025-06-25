@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { Helmet } from 'react-helmet'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import axios from 'axios'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
@@ -9,6 +10,7 @@ import { cn } from '@/lib/utils'
 import MainArea from '@/components/layout/MainArea'
 import TagDetailSidebar from '@/components/TagDetailSidebar'
 import PostEditForm from '@/components/PostEditForm'
+import TabControl from '@/components/common/TabControl'
 
 import type { Post, Tag, User } from '@/types'
 
@@ -69,20 +71,13 @@ export default ({ user }: Props) => {
       setEditing (true)
   }, [editing])
 
-  if (!(post))
-    return (
-        <>
-          <TagDetailSidebar post={null} />
-          <MainArea>Loading...</MainArea>
-        </>)
-
-  if (post)
-    document.title = `${ post.title || post.url } | ${ SITE_TITLE }`
-
   const url = post ? new URL (post.url) : undefined
 
   return (
       <>
+        <Helmet>
+          {post && <title>{`${ post.title || post.url } | ${ SITE_TITLE }`}</title>}
+        </Helmet>
         <TagDetailSidebar post={post} />
         <MainArea>
           {post
@@ -107,16 +102,13 @@ export default ({ user }: Props) => {
                   {post.viewed ? '閲覧済' : '未閲覧'}
                 </Button>
                 {(['admin', 'member'].includes (user.role) && editing) &&
-                    <div className="mt-4">
-                      <span className="text-blue-400 hover:underline cursor-pointer">
-                        編輯
-                      </span>
-                      <PostEditForm post={post}
-                                    onSave={newPost => {
-                                      setPost (newPost)
-                                      toast ({ description: '更新しました．' })
-                                    }} />
-                    </div>}
+                    <TabControl tabs={{
+                        ['編輯']: (
+                            <PostEditForm post={post}
+                                          onSave={newPost => {
+                                            setPost (newPost)
+                                            toast ({ description: '更新しました．' })
+                                          }} />) }} />}
               </div>)
            : 'Loading...'}
         </MainArea>

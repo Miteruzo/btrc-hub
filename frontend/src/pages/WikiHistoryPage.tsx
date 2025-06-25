@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Helmet } from 'react-helmet'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import MainArea from '@/components/layout/MainArea'
 import axios from 'axios'
-import { API_BASE_URL } from '@/config'
+import { API_BASE_URL, SITE_TITLE } from '@/config'
 
 import type { WikiPageChange } from '@/types'
 
@@ -21,6 +22,9 @@ export default () => {
 
   return (
       <MainArea>
+        <Helmet>
+          <title>{`Wiki 変更履歴 | ${ SITE_TITLE }`}</title>
+        </Helmet>
         <table className="table-auto w-full border-collapse">
           <thead>
             <tr>

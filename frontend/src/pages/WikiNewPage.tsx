@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react'
+import { Helmet } from 'react-helmet'
 import { Link, useLocation, useParams, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
@@ -42,12 +43,11 @@ export default () => {
                                 description:  '入力を確認してください。' })))
   }
 
-  useEffect (() => {
-    document.title = `新規 Wiki ページ | ${ SITE_TITLE }`
-  }, [])
-
   return (
       <MainArea>
+        <Helmet>
+          <title>{`新規 Wiki ページ | ${ SITE_TITLE }`}</title>
+        </Helmet>
         <div className="max-w-xl mx-auto p-4 space-y-4">
           <h1 className="text-2xl font-bold mb-2">新規 Wiki ページ</h1>
 

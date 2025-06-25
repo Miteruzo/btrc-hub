@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
+import { Helmet } from 'react-helmet'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
 import MainArea from '@/components/layout/MainArea'
-import { API_BASE_URL } from '@/config'
+import { API_BASE_URL, SITE_TITLE } from '@/config'
 
 import type { Category, WikiPage } from '@/types'
 
@@ -29,6 +30,9 @@ export default () => {
 
   return (
       <MainArea>
+        <Helmet>
+          <title>{`Wiki | ${ SITE_TITLE }`}</title>
+        </Helmet>
         <div className="max-w-xl">
           <h2 className="text-xl mb-4">Wiki</h2>
           <form onSubmit={handleSearch} className="space-y-2">

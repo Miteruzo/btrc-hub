@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { Helmet } from 'react-helmet'
 import { Link, useLocation } from 'react-router-dom'
 import axios from 'axios'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
@@ -17,10 +18,6 @@ export default () => {
   // const anyFlg = query.get ('match') === 'any'
   const anyFlg = false
   const tags = tagsQuery.split (' ').filter (e => e !== '')
-  if (tags.length)
-    document.title = `${ tags.join (anyFlg ? ' or ' : ' and ') } | ${ SITE_TITLE }`
-  else
-    document.title = `${ SITE_TITLE }　〜 ぼざクリも、ぼざろ外も、外伝もあるんだよ`
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -42,6 +39,13 @@ export default () => {
 
   return (
       <>
+        <Helmet>
+          <title>
+            {tags.length
+             ? `${ tags.join (anyFlg ? ' or ' : ' and ') } | ${ SITE_TITLE }`
+             : `${ SITE_TITLE }　〜 ぼざクリも、ぼざろ外も、外伝もあるんだよ`}
+          </title>
+        </Helmet>
         <TagSidebar posts={posts} />
         <MainArea>
           <div className="flex flex-wrap gap-4 p-4">

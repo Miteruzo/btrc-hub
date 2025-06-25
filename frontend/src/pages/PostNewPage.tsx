@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react'
+import { Helmet } from 'react-helmet'
 import { Link, useLocation, useParams, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
@@ -47,8 +48,6 @@ export default () => {
           .catch (e => toast ({ title:        '投稿失敗',
                                 description:  '入力を確認してください。' })))
   }
-
-  document.title = `広場に投稿を追加 | ${ SITE_TITLE }`
 
   useEffect (() => {
     void (axios.get ('/api/tags')
@@ -113,6 +112,9 @@ export default () => {
 
   return (
       <MainArea>
+        <Helmet>
+          <title>{`広場に投稿を追加 | ${ SITE_TITLE }`}</title>
+        </Helmet>
         <div className="max-w-xl mx-auto p-4 space-y-4">
           <h1 className="text-2xl font-bold mb-2">広場に投稿を追加する</h1>
 

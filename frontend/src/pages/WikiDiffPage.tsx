@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Helmet } from 'react-helmet'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import axios from 'axios'
 import MainArea from '@/components/layout/MainArea'
-import { API_BASE_URL } from '@/config'
+import { API_BASE_URL, SITE_TITLE } from '@/config'
 
 import type { WikiPageDiff } from '@/types'
 
@@ -25,6 +26,9 @@ export default () => {
 
   return (
       <MainArea>
+        <Helmet>
+          <title>{`Wiki 差分: ${ diff?.title } | ${ SITE_TITLE }`}</title>
+        </Helmet>
         <h1>{diff?.title}</h1>
         <div className="prose mx-auto p-4">
           {diff ? (
