@@ -34,7 +34,7 @@ export default ({ post, onSave }: Props) => {
   }, [])
 
   return (
-      <div className="max-w-xl p-4 space-y-4">
+      <div className="max-w-xl pt-2 space-y-4">
         {/* タイトル */}
         <div>
           <div className="flex gap-2 mb-1">
