@@ -110,6 +110,7 @@ const TopNav: React.FC = ({ user, setUser }: Props) => {
                 <div className={className}>
                   <Link to="/posts" className={subClass}>一覧</Link>
                   <Link to="/posts/new" className={subClass}>投稿追加</Link>
+                  <Link to="/wiki/ヘルプ:広場" className={subClass}>ヘルプ</Link>
                 </div>)
           case Menu.Wiki:
             return (

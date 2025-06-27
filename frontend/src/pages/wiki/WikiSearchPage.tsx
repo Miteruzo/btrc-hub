@@ -1,10 +1,10 @@
+import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import { Link } from 'react-router-dom'
-import axios from 'axios'
+import SectionTitle from '@/components/common/SectionTitle'
 import MainArea from '@/components/layout/MainArea'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
-import SectionTitle from '@/components/common/SectionTitle'
 
 import type { Category, WikiPage } from '@/types'
 

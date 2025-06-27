@@ -1,10 +1,11 @@
+import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import { Link, useLocation } from 'react-router-dom'
-import axios from 'axios'
-import { API_BASE_URL, SITE_TITLE } from '@/config'
+
 import TagSidebar from '@/components/TagSidebar'
 import MainArea from '@/components/layout/MainArea'
+import { API_BASE_URL, SITE_TITLE } from '@/config'
 
 import type { Post, Tag } from '@/types'
 

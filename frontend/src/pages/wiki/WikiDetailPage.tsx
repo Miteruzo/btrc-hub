@@ -1,12 +1,13 @@
+import axios from 'axios'
 import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet'
-import { Link, useLocation, useParams, useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
-import axios from 'axios'
-import { API_BASE_URL, SITE_TITLE } from '@/config'
-import MainArea from '@/components/layout/MainArea'
-import { WikiIdBus } from '@/lib/eventBus/WikiIdBus'
+import { Link, useLocation, useParams, useNavigate } from 'react-router-dom'
+
 import PageTitle from '@/components/common/PageTitle'
+import MainArea from '@/components/layout/MainArea'
+import { API_BASE_URL, SITE_TITLE } from '@/config'
+import { WikiIdBus } from '@/lib/eventBus/WikiIdBus'
 
 import type { WikiPage } from '@/types'
 
