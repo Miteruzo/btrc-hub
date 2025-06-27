@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react'
 import axios from 'axios'
+import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+
+import TagSearch from '@/components/TagSearch'
+import SubsectionTitle from '@/components/common/SubsectionTitle'
+import SidebarComponent from '@/components/layout/SidebarComponent'
 import { API_BASE_URL } from '@/config'
-import TagSearch from './TagSearch'
-import SidebarComponent from './layout/SidebarComponent'
 import { CATEGORIES } from '@/consts'
 
 import type { Category, Post, Tag } from '@/types'
@@ -45,17 +47,16 @@ export default ({ post }: Props) => {
       <SidebarComponent>
         <TagSearch />
         {CATEGORIES.map ((cat: Category) => cat in tags && (
-            <>
-              <h2>{categoryNames[cat]}</h2>
+            <div className="my-3">
+              <SubsectionTitle>{categoryNames[cat]}</SubsectionTitle>
               <ul>
                 {tags[cat].map (tag => (
-                    <li key={tag.id} className="mb-2">
-                      <Link to={`/posts?${ (new URLSearchParams ({ tags: tag.name })).toString () }`}
-                            className="text-blue-600 hover:underline">
+                    <li key={tag.id} className="mb-1">
+                      <Link to={`/posts?${ (new URLSearchParams ({ tags: tag.name })).toString () }`}>
                         {tag.name}
                       </Link>
                     </li>))}
               </ul>
-            </>))}
+            </div>))}
       </SidebarComponent>)
 }

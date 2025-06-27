@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { API_BASE_URL } from '../config'
+import { API_BASE_URL } from '@/config'
+import { cn } from '@/lib/utils'
 
 import type { Tag } from '@/types'
 
@@ -23,8 +24,10 @@ const TagSearchBox: React.FC = (props: Props) => {
       <ul className="absolute left-0 right-0 z-50 w-full bg-gray-800 border border-gray-600 rounded shadow">
         {suggestions.map ((tag, i) => (
             <li key={tag.id}
-                className={`px-3 py-2 cursor-pointer ${
-                    i === activeIndex ? 'bg-blue-600 text-white' : 'hover:bg-gray-700' }`}
+                className={cn ('px-3 py-2 cursor-pointer', 
+                               (i === activeIndex
+                                ? 'bg-blue-600 text-white'
+                                : 'hover:bg-gray-700'))}
                 onMouseDown={() => onSelect (tag)}
             >
               {tag.name}

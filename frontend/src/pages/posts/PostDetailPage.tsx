@@ -65,7 +65,14 @@ export default ({ user }: Props) => {
       setEditing (true)
   }, [editing])
 
-  const url = post ? new URL (post.url) : undefined
+  const url = post ? new URL (post.url) : null
+  const nicoFlg = url?.hostname.split ('.').slice (-2).join ('.') === 'nicovideo.jp'
+  const videoId = (nicoFlg
+                   ? url.pathname.match (/(?<=\/watch\/)[a-zA-Z0-9]+?(?=\/|$)/)[0]
+                   : '')
+  const viewedClass = (post?.viewed
+                       ? 'bg-blue-600 hover:bg-blue-700'
+                       : 'bg-gray-500 hover:bg-gray-600')
 
   return (
       <>
@@ -76,23 +83,15 @@ export default ({ user }: Props) => {
         <MainArea>
           {post
            ? (
-              <div className="p-4">
-                {(() => {
-                  if (url.hostname.split ('.').slice (-2).join ('.') === 'nicovideo.jp')
-                    {
-                      return (
-                          <NicoViewer
-                            id={url.pathname.match (
-                                  /(?<=\/watch\/)[a-zA-Z0-9]+?(?=\/|$)/)[0]}
-                            width="640"
-                            height="360" />)
-                    }
-                  else
-                    return <img src={post.thumbnail} alt={post.url} className="mb-4 w-full" />
-                }) ()}
+              <>
+                {nicoFlg
+                 ? (
+                    <NicoViewer id={videoId}
+                                width="640"
+                                height="360" />)
+                 : <img src={post.thumbnail} alt={post.url} className="mb-4 w-full" />}
                 <Button onClick={changeViewedFlg}
-                        className={cn ('text-white',
-                                       post.viewed ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-500 hover:bg-gray-600')}>
+                        className={cn ('text-white', viewedClass)}>
                   {post.viewed ? '閲覧済' : '未閲覧'}
                 </Button>
                 <TabGroup>
@@ -105,7 +104,7 @@ export default ({ user }: Props) => {
                                     }} />
                     </Tab>}
                 </TabGroup>
-              </div>)
+              </>)
            : 'Loading...'}
         </MainArea>
       </>)

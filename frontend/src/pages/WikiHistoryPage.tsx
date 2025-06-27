@@ -44,8 +44,7 @@ export default () => {
                         </Link>)}
                   </td>
                   <td className="p-2">
-                    <Link to={`/wiki/${ encodeURIComponent (change.wiki_page.title) }?version=${ change.sha }`}
-                          className="text-blue-400 hover:underline">
+                    <Link to={`/wiki/${ encodeURIComponent (change.wiki_page.title) }?version=${ change.sha }`}>
                       {change.wiki_page.title}
                     </Link>
                   </td>
@@ -63,8 +62,7 @@ export default () => {
                     }) ()}
                   </td>
                   <td className="p-2">
-                    <Link to={`/users/${ change.user.id }`}
-                          className="text-blue-400 hover:underline">
+                    <Link to={`/users/${ change.user.id }`}>
                       {change.user.name}
                     </Link>
                     <br />

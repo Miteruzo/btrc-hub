@@ -2,20 +2,15 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { Link, useParams } from 'react-router-dom'
 import { API_BASE_URL } from '@/config'
-import TagSearch from './TagSearch'
-import SidebarComponent from './layout/SidebarComponent'
+import TagSearch from '@/components/TagSearch'
+import SidebarComponent from '@/components/layout/SidebarComponent'
+import SectionTitle from '@/components/common/SectionTitle'
 
 import type { Post, Tag } from '@/types'
 
 type TagByCategory = { [key: string]: Tag[] }
 
 type Props = { posts: Post[] }
-
-
-const tagNameMap: { [key: string]: string } = {
-    general:    '一般',
-    deerjikist: 'ニジラー',
-    nico:       'ニコニコタグ' }
 
 
 export default ({ posts }: Props) => {
@@ -47,18 +42,20 @@ export default ({ posts }: Props) => {
   return (
       <SidebarComponent>
         <TagSearch />
-        {['general', 'deerjikist', 'nico'].map (cat => cat in tags && <>
-            <h2>{tagNameMap[cat]}</h2>
-            <ul>
-              {tags[cat].map (tag => (
-                  <li key={tag.id} className="mb-2">
-                    <Link to={`/posts?${ (new URLSearchParams ({ tags: tag.name })).toString () }`}
-                          className="text-blue-600 hover:underline">
-                      {tag.name}
-                    </Link>
-                    <span className="ml-1">{tagsCounts[tag.id]}</span>
-                  </li>))}
-            </ul>
-            </>)}
+        <SectionTitle>タグ</SectionTitle>
+        <ul>
+          {['general', 'deerjikist', 'nico'].map (cat => cat in tags && (
+              <>
+                {tags[cat].map (tag => (
+                    <li key={tag.id} className="mb-1">
+                      <Link to={`/posts?${ (new URLSearchParams ({ tags: tag.name })).toString () }`}>
+                        {tag.name}
+                      </Link>
+                      <span className="ml-1">{tagsCounts[tag.id]}</span>
+                    </li>))}
+              </>))}
+        </ul>
+        <SectionTitle>関聯</SectionTitle>
+        <Link>ランダム</Link>
       </SidebarComponent>)
 }

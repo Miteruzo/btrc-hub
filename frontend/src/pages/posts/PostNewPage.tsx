@@ -8,6 +8,9 @@ import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
 import { cn } from '@/lib/utils'
 import MainArea from '@/components/layout/MainArea'
+import Form from '@/components/common/Form'
+import PageTitle from '@/components/common/PageTitle'
+import Label from '@/components/common/Label'
 
 import type { Post, Tag } from '@/types'
 
@@ -115,12 +118,12 @@ export default () => {
         <Helmet>
           <title>{`広場に投稿を追加 | ${ SITE_TITLE }`}</title>
         </Helmet>
-        <div className="max-w-xl mx-auto p-4 space-y-4">
-          <h1 className="text-2xl font-bold mb-2">広場に投稿を追加する</h1>
+        <Form>
+          <PageTitle>広場に投稿を追加する</PageTitle>
 
           {/* URL */}
           <div>
-            <label className="block font-semibold mb-1">URL</label>
+            <Label>URL</Label>
             <input type="text"
                    placeholder="例：https://www.nicovideo.jp/watch/..."
                    value={url}
@@ -131,15 +134,12 @@ export default () => {
 
           {/* タイトル */}
           <div>
-            <div className="flex gap-2 mb-1">
-              <label className="flex-1 block font-semibold">タイトル</label>
-              <label className="flex items-center block gap-1">
-                <input type="checkbox"
-                       checked={titleAutoFlg}
-                       onChange={e => setTitleAutoFlg (e.target.checked)} />
-                自動
-              </label>
-            </div>
+            <Label checkBox={{
+                label:    '自動',
+                checked:  titleAutoFlg,
+                onChange: ev => setTitleAutoFlg (ev.target.checked)}}>
+              タイトル
+            </Label>
             <input type="text"
                    className="w-full border rounded p-2"
                    value={title}
@@ -150,15 +150,12 @@ export default () => {
 
           {/* サムネール */}
           <div>
-            <div className="flex gap-2 mb-1">
-              <label className="block font-semibold flex-1">サムネール</label>
-              <label className="flex items-center gap-1">
-                <input type="checkbox"
-                       checked={thumbnailAutoFlg}
-                       onChange={e => setThumbnailAutoFlg (e.target.checked)} />
-                自動
-              </label>
-            </div>
+            <Label checkBox={{
+                label:    '自動',
+                checked:  thumbnailAutoFlg,
+                onChange: ev => setThumbnailAutoFlg (ev.target.checked)}}>
+              サムネール
+            </Label>
             {thumbnailAutoFlg
              ? (thumbnailLoading
                 ? <p className="text-gray-500 text-sm">Loading...</p>
@@ -185,7 +182,7 @@ export default () => {
 
           {/* タグ */}
           <div>
-            <label className="block font-semibold">タグ</label>
+            <Label>タグ</Label>
             <select multiple
                     value={tagIds.map (String)}
                     onChange={e => {
@@ -201,11 +198,11 @@ export default () => {
           </div>
 
           {/* 送信 */}
-          <button onClick={handleSubmit}
+          <Button onClick={handleSubmit}
                   className="px-4 py-2 bg-blue-600 text-white rounded disabled:bg-gray-400"
                   disabled={titleLoading || thumbnailLoading}>
             追加
-          </button>
-        </div>
+          </Button>
+        </Form>
       </MainArea>)
 }

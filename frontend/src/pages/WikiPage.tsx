@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import axios from 'axios'
 import MainArea from '@/components/layout/MainArea'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
+import SectionTitle from '@/components/common/SectionTitle'
 
 import type { Category, WikiPage } from '@/types'
 
@@ -34,7 +35,7 @@ export default () => {
           <title>{`Wiki | ${ SITE_TITLE }`}</title>
         </Helmet>
         <div className="max-w-xl">
-          <h2 className="text-xl mb-4">Wiki</h2>
+          <SectionTitle className="text-xl mb-4">Wiki</SectionTitle>
           <form onSubmit={handleSearch} className="space-y-2">
             {/* タイトル */}
             <div>
@@ -76,8 +77,7 @@ export default () => {
               {results.map (page => (
                   <tr key={page.id}>
                     <td className="p-2">
-                      <Link to={`/wiki/${ encodeURIComponent (page.title) }`}
-                            className="text-blue-400 hover:underline">
+                      <Link to={`/wiki/${ encodeURIComponent (page.title) }`}>
                         {page.title}
                       </Link>
                     </td>

@@ -6,6 +6,7 @@ import axios from 'axios'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
 import MainArea from '@/components/layout/MainArea'
 import { WikiIdBus } from '@/lib/eventBus/WikiIdBus'
+import PageTitle from '@/components/common/PageTitle'
 
 import type { WikiPage } from '@/types'
 
@@ -45,20 +46,18 @@ export default () => {
         {(wikiPage && version) && (
             <div className="text-sm flex gap-3 items-center justify-center border border-gray-700 rounded px-2 py-1 mb-4">
               {wikiPage.pred ? (
-                  <Link to={`/wiki/${ title }?version=${ wikiPage.pred }`}
-                        className="text-blue-400 hover:underline">
-                    &lt; 前
-                  </Link>) : <>&lt; 前</>}
+                  <Link to={`/wiki/${ title }?version=${ wikiPage.pred }`}>
+                    &lt; 古
+                  </Link>) : <>(最古)</>}
 
               <span>{wikiPage.updated_at}</span>
 
               {wikiPage.succ ? (
-                  <Link to={`/wiki/${ title }?version=${ wikiPage.succ }`}
-                        className="text-blue-400 hover:underline">
-                    後 &gt;
-                  </Link>) : <>後 &gt;</>}
+                  <Link to={`/wiki/${ title }?version=${ wikiPage.succ }`}>
+                    新 &gt;
+                  </Link>) : <>(最新)</>}
             </div>)}
-        <h1>{title}</h1>
+        <PageTitle>{title}</PageTitle>
         <div className="prose mx-auto p-4">
           {wikiPage === undefined ? 'Loading...' : (
               <>
