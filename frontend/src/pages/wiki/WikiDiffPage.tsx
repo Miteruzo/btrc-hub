@@ -1,4 +1,5 @@
 import axios from 'axios'
+import toCamel from 'camelcase-keys'
 import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import { Link, useLocation, useParams } from 'react-router-dom'
@@ -23,7 +24,7 @@ export default () => {
 
   useEffect (() => {
     void (axios.get (`${ API_BASE_URL }/wiki/${ id }/diff`, { params: { from, to } })
-          .then (res => setDiff (res.data)))
+          .then (res => setDiff (toCamel (res.data, { deep: true }))))
   }, [])
 
   return (
