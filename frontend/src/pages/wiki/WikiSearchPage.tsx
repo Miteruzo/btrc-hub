@@ -1,4 +1,5 @@
 import axios from 'axios'
+import toCamel from 'camelcase-keys'
 import React, { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import { Link } from 'react-router-dom'
@@ -17,7 +18,7 @@ export default () => {
 
   const search = () => {
     void (axios.get (`${ API_BASE_URL }/wiki/search`, { params: { title } })
-          .then (res => setResults (res.data)))
+          .then (res => setResults (toCamel (res.data, { deep: true }))))
   }
 
   const handleSearch = (e: React.FormEvent) => {
@@ -82,7 +83,7 @@ export default () => {
                       </Link>
                     </td>
                     <td className="p-2 text-gray-100 text-sm">
-                      {page.updated_at}
+                      {page.updatedAt}
                     </td>
                   </tr>))}
             </tbody>
