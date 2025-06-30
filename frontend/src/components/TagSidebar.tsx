@@ -1,4 +1,5 @@
 import axios from 'axios'
+import toCamel from 'camelcase-keys'
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
@@ -18,11 +19,9 @@ export default ({ posts }: Props) => {
   const navigate = useNavigate ()
 
   const [tags, setTags] = useState<TagByCategory> ({ })
-  const [tagsCounts, setTagsCounts] = useState<{ [key: number]: number }> ({ })
 
   useEffect (() => {
     const tagsTmp: TagByCategory = { }
-    const tagsCountsTmp: { [key: number]: number } = { }
     for (const post of posts)
       {
         for (const tag of post.tags)
@@ -31,15 +30,11 @@ export default ({ posts }: Props) => {
               tagsTmp[tag.category] = []
             if (!(tagsTmp[tag.category].map (t => t.id).includes (tag.id)))
               tagsTmp[tag.category].push (tag)
-            if (!(tag.id in tagsCountsTmp))
-              tagsCountsTmp[tag.id] = 0
-            ++tagsCountsTmp[tag.id]
           }
       }
     for (const cat of Object.keys (tagsTmp))
       tagsTmp[cat].sort ((tagA, tagB) => tagA.name < tagB.name ? -1 : 1)
     setTags (tagsTmp)
-    setTagsCounts (tagsCountsTmp)
   }, [posts])
 
   return (
@@ -54,7 +49,7 @@ export default ({ posts }: Props) => {
                       <Link to={`/posts?${ (new URLSearchParams ({ tags: tag.name })).toString () }`}>
                         {tag.name}
                       </Link>
-                      <span className="ml-1">{tagsCounts[tag.id]}</span>
+                      <span className="ml-1">{tag.postCount}</span>
                     </li>))}
               </>))}
         </ul>

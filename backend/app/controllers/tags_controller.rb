@@ -1,11 +1,11 @@
 class TagsController < ApplicationController
   def index
-    tags =
-      if params[:post].present?
-        Tag.joins(:posts).where(posts: { id: params[:post] })
-      else
-        Tag.all
-      end
+    post_id = params[:post]
+    tags = if post_id.present?
+             Tag.joins(:posts).where(posts: { id: post_id })
+           else
+             Tag.all
+           end
     render json: tags
   end
 
@@ -14,23 +14,25 @@ class TagsController < ApplicationController
     return render json: [] if q.blank?
 
     tags = (Tag
-            .left_joins(:posts)
-            .select('tags.id, tags.name, tags.category, COUNT(posts.id) AS post_count')
-            .where('(tags.category = ? AND tags.name LIKE ?)
-                    OR tags.name LIKE ?',
+            .where('(category = ? AND name LIKE ?) OR name LIKE ?',
                    'nico', "nico:#{ q }%", "#{ q }%")
-            .group('tags.id')
-            .order('post_count DESC, tags.name ASC')
+            .order('post_count DESC, name ASC')
             .limit(20))
-    render json: tags.map { |tag| {
-        id:       tag.id,
-        name:     tag.name,
-        category: tag.category,
-        count:    tag.post_count } }
+    render json: tags
   end
 
   def show
-    render json: Tag.find(params[:id])
+    tag = Tag.find(params[:id])
+    render json: tag
+  end
+
+  def show_by_name
+    tag = Tag.find_by(name: params[:name])
+    if tag
+      render json: tag
+    else
+      head :not_found
+    end
   end
 
   def create

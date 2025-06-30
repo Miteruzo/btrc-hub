@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   get 'tags/autocomplete', to: 'tags#autocomplete'
+  get 'tags/name/:name', to: 'tags#show_by_name'
   get 'posts/random', to: 'posts#random'
   post 'posts/:id/viewed', to: 'posts#viewed'
   delete 'posts/:id/viewed', to: 'posts#unviewed'

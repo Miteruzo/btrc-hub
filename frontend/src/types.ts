@@ -12,10 +12,10 @@ export type Post = {
     viewed:         boolean }
 
 export type Tag = {
-    id:       number
-    name:     string
-    category: Category
-    count?:   number}
+    id:         number
+    name:       string
+    category:   Category
+    postCount:  number }
 
 export type User = {
     id:               number

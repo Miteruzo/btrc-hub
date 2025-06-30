@@ -19,4 +19,12 @@ class User < ApplicationRecord
   def viewed? post
     user_post_views.exists? post_id: post.id
   end
+
+  def member?
+    ['member', 'admin'].include?(role)
+  end
+
+  def admin?
+    role == 'admin'
+  end
 end
