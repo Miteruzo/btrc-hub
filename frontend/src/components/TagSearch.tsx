@@ -61,7 +61,7 @@ const TagSearch: React.FC = () => {
       setSuggestionsVsbl (false)
       break
     }
-    if (e.key === 'Enter' && search.length && (!(suggestionsVsbl) || activeIndex < 0))
+    if (e.key === 'Enter' && (!(suggestionsVsbl) || activeIndex < 0))
       {
         navigate (`/posts?${ (new URLSearchParams ({ tags: search })).toString () }`)
         setSuggestionsVsbl (false)
