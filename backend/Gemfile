@@ -59,3 +59,7 @@ gem "nokogiri", "~> 1.18"
 gem 'gollum'
 
 gem 'diff-lcs'
+
+gem 'dotenv-rails'
+
+gem 'whenever', require: false
