@@ -99,14 +99,14 @@ export default ({ user }: Props) => {
                   {post.viewed ? '閲覧済' : '未閲覧'}
                 </Button>
                 <TabGroup>
-                  {['admin', 'member'].some (r => r === user.role) && editing &&
-                    <Tab name="編輯">
-                      <PostEditForm post={post}
-                                    onSave={newPost => {
-                                      setPost (newPost)
-                                      toast ({ description: '更新しました．' })
-                                    }} />
-                    </Tab>}
+                  {(['admin', 'member'].some (r => r === user.role) && editing) && (
+                      <Tab name="編輯">
+                        <PostEditForm post={post}
+                                      onSave={newPost => {
+                                        setPost (newPost)
+                                        toast ({ description: '更新しました．' })
+                                      }} />
+                      </Tab>)}
                 </TabGroup>
               </>)
            : 'Loading...'}

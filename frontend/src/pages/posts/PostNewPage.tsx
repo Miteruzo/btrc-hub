@@ -145,7 +145,7 @@ export default () => {
                    className="w-full border rounded p-2"
                    value={title}
                    placeholder={titleLoading ? 'Loading...' : ''}
-                   onChange={e => setTitle (e.target.value)}
+                   onChange={ev => setTitle (ev.target.value)}
                    disabled={titleAutoFlg} />
           </div>
 
