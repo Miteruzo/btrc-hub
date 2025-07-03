@@ -12,6 +12,7 @@ import NotFound from '@/pages/NotFound'
 import PostDetailPage from '@/pages/posts/PostDetailPage'
 import PostListPage from '@/pages/posts/PostListPage'
 import PostNewPage from '@/pages/posts/PostNewPage'
+import SettingPage from '@/pages/users/SettingPage'
 import WikiDetailPage from '@/pages/wiki/WikiDetailPage'
 import WikiDiffPage from '@/pages/wiki/WikiDiffPage'
 import WikiEditPage from '@/pages/wiki/WikiEditPage'
@@ -70,6 +71,8 @@ export default () => {
                 <Route path="/wiki/:id/edit" element={<WikiEditPage />} />
                 <Route path="/wiki/:id/diff" element={<WikiDiffPage />} />
                 <Route path="/wiki/changes" element={<WikiHistoryPage />} />
+                <Route path="/users/settings" element={<SettingPage user={user} setUser={setUser} />} />
+                <Route path="/settings" element={<Navigate to="/users/settings" replace />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </div>
