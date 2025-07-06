@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet'
+import { Helmet } from 'react-helmet-async'
 
 import MainArea from '@/components/layout/MainArea'
 import { SITE_TITLE } from '@/config'

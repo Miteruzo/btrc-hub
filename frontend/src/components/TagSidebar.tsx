@@ -32,18 +32,18 @@ export default ({ posts }: Props) => {
   loop:
     for (const post of posts)
       {
-        for (const tag of post.tags)
-          {
-            if (!(tag.category in tagsTmp))
-              tagsTmp[tag.category] = []
-            if (!(tagsTmp[tag.category].map (t => t.id).includes (tag.id)))
-              {
-                tagsTmp[tag.category].push (tag)
-                ++cnt
-                if (cnt >= 25)
-                  break loop
-              }
-          }
+	for (const tag of post.tags)
+	  {
+	    if (!(tag.category in tagsTmp))
+	      tagsTmp[tag.category] = []
+	    if (!(tagsTmp[tag.category].map (t => t.id).includes (tag.id)))
+	      {
+		tagsTmp[tag.category].push (tag)
+		++cnt
+		if (cnt >= 25)
+		  break loop
+	      }
+	  }
       }
     for (const cat of Object.keys (tagsTmp))
       tagsTmp[cat].sort ((tagA, tagB) => tagA.name < tagB.name ? -1 : 1)
@@ -52,40 +52,38 @@ export default ({ posts }: Props) => {
 
   return (
       <SidebarComponent>
-        <TagSearch />
-        <SectionTitle>タグ</SectionTitle>
-        <ul>
-          {CATEGORIES.map (cat => cat in tags && (
-              <>
-                {tags[cat].map (tag => (
-                    <li key={tag.id} className="mb-1">
-                      <Link to={`/posts?${ (new URLSearchParams ({ tags: tag.name })).toString () }`}>
-                        {tag.name}
-                      </Link>
-                      <span className="ml-1">{tag.postCount}</span>
-                    </li>))}
-              </>))}
-        </ul>
-        <SectionTitle>関聯</SectionTitle>
-        {posts.length && (
-            <a href="#"
-               onClick={ev => {
-                 ev.preventDefault ()
-                 void ((async () => {
-                   try
-                   {
-                     const { data } = await axios.get (`${ API_BASE_URL }/posts/random`,
-                         { params: { tags:  tagsQuery.split (' ').filter (e => e !== '').join (','),
-                                     match: (anyFlg ? 'any' : 'all') } })
-                     navigate (`/posts/${ (data as Post).id }`)
-                   }
-                   catch
-                   {
-                     ;
-                   }
-                 }) ())
-               }}>
-              ランダム
-            </a>)}
+	<TagSearch />
+	<SectionTitle>タグ</SectionTitle>
+	<ul>
+	  {CATEGORIES.flatMap (cat => cat in tags ? (
+	      tags[cat].map (tag => (
+		  <li key={tag.id} className="mb-1">
+		    <Link to={`/posts?${ (new URLSearchParams ({ tags: tag.name })).toString () }`}>
+		      {tag.name}
+		    </Link>
+		    <span className="ml-1">{tag.postCount}</span>
+		  </li>))) : [])}
+	</ul>
+	<SectionTitle>関聯</SectionTitle>
+	{posts.length && (
+	    <a href="#"
+	       onClick={ev => {
+		 ev.preventDefault ()
+		 void ((async () => {
+		   try
+		   {
+		     const { data } = await axios.get (`${ API_BASE_URL }/posts/random`,
+			 { params: { tags:  tagsQuery.split (' ').filter (e => e !== '').join (','),
+				     match: (anyFlg ? 'any' : 'all') } })
+		     navigate (`/posts/${ (data as Post).id }`)
+		   }
+		   catch
+		   {
+		     ;
+		   }
+		 }) ())
+	       }}>
+	      ランダム
+	    </a>)}
       </SidebarComponent>)
 }

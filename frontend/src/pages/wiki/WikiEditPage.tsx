@@ -1,7 +1,7 @@
 import axios from 'axios'
 import MarkdownIt from 'markdown-it'
 import React, { useEffect, useState, useRef } from 'react'
-import { Helmet } from 'react-helmet'
+import { Helmet } from 'react-helmet-async'
 import MdEditor from 'react-markdown-editor-lite'
 import { Link, useLocation, useParams, useNavigate } from 'react-router-dom'
 
