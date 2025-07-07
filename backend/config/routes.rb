@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   get 'wiki/:id', to: 'wiki_pages#show'
   post 'wiki', to: 'wiki_pages#create'
   put 'wiki/:id', to: 'wiki_pages#update'
+  post 'users/code/renew', to: 'users#renew'
 
   resources :posts
   resources :ip_addresses
@@ -23,7 +24,7 @@ Rails.application.routes.draw do
   resources :tags
   resources :user_ips
   resources :user_post_views
-  resources :users, only: [:create] do
+  resources :users, only: [:create, :update] do
     collection do
       post :verify
       get :me
