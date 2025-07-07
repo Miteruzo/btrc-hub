@@ -44,7 +44,7 @@ export default () => {
 	  if (data.valid)
 	    setUser (toCamel (data.user, { deep: true }))
 	  else
-	    createUser ()
+	    await createUser ()
 	}) ()
       }
     else

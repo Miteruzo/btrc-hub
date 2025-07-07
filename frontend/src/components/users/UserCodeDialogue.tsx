@@ -19,7 +19,7 @@ type Props = { visible:         boolean
 
 export default ({ visible, onVisibleChange, user, setUser }: Props) => {
   const handleChange = async () => {
-    if (!(confirm ('引継ぎコードを再発行しますか?')))
+    if (!(confirm ('引継ぎコードを再発行しますか?\n再発行するとほかのブラウザからはログアウトされます．')))
       return
 
     const { data } = await axios.post (`${ API_BASE_URL }/users/code/renew`, { }, { headers: {
