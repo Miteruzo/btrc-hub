@@ -117,7 +117,7 @@ const TopNav: React.FC = ({ user, setUser }: Props) => {
     if (!(wikiId))
       return
 
-    void ((async () => {
+    void (async () => {
       try
       {
 	const { data: pageData } = await axios.get (`${ API_BASE_URL }/wiki/${ wikiId }`)
@@ -132,14 +132,14 @@ const TopNav: React.FC = ({ user, setUser }: Props) => {
       {
 	setPostCount (0)
       }
-    }) ())
+    }) ()
   }, [wikiId])
 
   return (
       <>
 	<nav className="bg-gray-800 text-white px-3 flex justify-between items-center w-full min-h-[48px]">
 	  <div className="flex items-center gap-2 h-full">
-	    <Link to="/posts" className="mx-4 text-xl font-bold text-orange-500">ぼざクリ タグ広場</Link>
+	    <Link to="/" className="mx-4 text-xl font-bold text-orange-500">ぼざクリ タグ広場</Link>
 	    <MyLink to="/posts" title="広場" />
 	    <MyLink to="/tags" title="タグ" />
 	    <MyLink to="/wiki/ヘルプ:ホーム" base="/wiki" title="Wiki" />
@@ -179,9 +179,10 @@ const TopNav: React.FC = ({ user, setUser }: Props) => {
 			 onFocus={() => setSuggestionsVsbl (true)}
 			 onBlur={() => setSuggestionsVsbl (false)}
 			 onKeyDown={handleKeyDown} /> */}
-		  <Link to="/tags" className={subClass}>タグ</Link>
-		  <Link to="/tags/aliases" className={subClass}>別名タグ</Link>
-		  <Link to="/tags/implications" className={subClass}>上位タグ</Link>
+		  {/* <Link to="/tags" className={subClass}>タグ</Link> */}
+		  {/* <Link to="/tags/aliases" className={subClass}>別名タグ</Link>
+		  <Link to="/tags/implications" className={subClass}>上位タグ</Link> */}
+		  <Link to="/tags/nico" className={subClass}>ニコニコ連携</Link>
 		  <Link to="/wiki/ヘルプ:タグのつけ方" className={subClass}>タグのつけ方</Link>
 		  <Link to="/wiki/ヘルプ:タグ" className={subClass}>ヘルプ</Link>
 		</div>)
