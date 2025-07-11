@@ -1,8 +1,5 @@
 import React, { useRef, useLayoutEffect, useEffect, useState, CSSProperties } from 'react'
-import axios from 'axios'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { API_BASE_URL } from '../config'
-
 type Props = { id:      string,
                width:   number,
                height:  number,

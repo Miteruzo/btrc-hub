@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 
 import type { Tag, User, WikiPage } from '@/types'
 
-type Props = { user:	User
+type Props = { user:	User | null
 	       setUser: (user: User) => void }
 
 const enum Menu { None,
@@ -20,7 +20,7 @@ const enum Menu { None,
 		  Wiki }
 
 
-const TopNav: React.FC = ({ user, setUser }: Props) => {
+export default ({ user, setUser }: Props) => {
   const location = useLocation ()
   const navigate = useNavigate ()
 
@@ -230,6 +230,3 @@ const TopNav: React.FC = ({ user, setUser }: Props) => {
 	}) ()}
       </>)
 }
-
-
-export default TopNav
