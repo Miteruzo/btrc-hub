@@ -5,9 +5,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog,
          DialogContent,
-         DialogDescription,
-         DialogTitle,
-         DialogTrigger } from '@/components/ui/dialog'
+         DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { toast } from '@/components/ui/use-toast'
 import { API_BASE_URL } from '@/config'
@@ -16,11 +14,10 @@ import type { User } from '@/types'
 
 type Props = { visible:         boolean
 	       onVisibleChange: (visible: boolean) => void
-	       user:            User | null,
 	       setUser:         (user: User) => void }
 
 
-export default ({ visible, onVisibleChange, user, setUser }: Props) => {
+export default ({ visible, onVisibleChange, setUser }: Props) => {
   const [inputCode, setInputCode] = useState ('')
 
   const handleTransfer = async () => {
@@ -29,7 +26,8 @@ export default ({ visible, onVisibleChange, user, setUser }: Props) => {
 
     try
     {
-      const { data } = await axios.post (`${ API_BASE_URL }/users/verify`, { code: inputCode })
+      const res = await axios.post (`${ API_BASE_URL }/users/verify`, { code: inputCode })
+      const data = res.data as { valid: boolean; user: any }
       if (data.valid)
 	{
 	  localStorage.setItem ('user_code', inputCode)

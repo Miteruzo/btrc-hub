@@ -2,7 +2,6 @@ import axios from 'axios'
 import toCamel from 'camelcase-keys'
 import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { Link } from 'react-router-dom'
 
 import SectionTitle from '@/components/common/SectionTitle'
 import TextArea from '@/components/common/TextArea'
@@ -20,7 +19,7 @@ export default () => {
   useEffect (() => {
     void (async () => {
       const res = await axios.get (`${ API_BASE_URL }/tags/nico`)
-      const data = toCamel (res.data, { deep: true })
+      const data = toCamel (res.data as any, { deep: true }) as { tags: NicoTag[] }
 
       setNicoTags (data.tags)
 
@@ -67,7 +66,7 @@ export default () => {
 		       : rawTags[tag.id]}
 		    </td>
 		    <td>
-		      <a href="#" onClick={ev => {
+		      <a href="#" onClick={() => {
 			setEditing (editing => ({ ...editing, [tag.id]: !(editing[tag.id]) }))
 		      }}>
 			{editing[tag.id] ? <span className="text-red-400">更新</span> : '編輯'}

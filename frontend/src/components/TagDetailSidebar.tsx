@@ -1,24 +1,22 @@
-import axios from 'axios'
-import React, { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import TagSearch from '@/components/TagSearch'
 import SubsectionTitle from '@/components/common/SubsectionTitle'
 import SidebarComponent from '@/components/layout/SidebarComponent'
-import { API_BASE_URL } from '@/config'
 import { CATEGORIES } from '@/consts'
 
 import type { Category, Post, Tag } from '@/types'
 
-type TagByCategory = { [key: Category]: Tag[] }
+type TagByCategory = { [key in Category]: Tag[] }
 
 type Props = { post: Post | null }
 
 
 export default ({ post }: Props) => {
-  const [tags, setTags] = useState<TagByCategory> ({ })
+  const [tags, setTags] = useState({ } as TagByCategory)
 
-  const categoryNames: { [key: Category]: string } = {
+  const categoryNames: Partial<{ [key in Category]: string }> = {
       general:    '一般',
       deerjikist: 'ニジラー',
       nico:       'ニコニコタグ' }
@@ -28,15 +26,15 @@ export default ({ post }: Props) => {
       return
 
     const fetchTags = () => {
-      const tagsTmp: TagByCategory = { }
+      const tagsTmp = { } as TagByCategory
       for (const tag of post.tags)
         {
           if (!(tag.category in tagsTmp))
             tagsTmp[tag.category] = []
           tagsTmp[tag.category].push (tag)
         }
-      for (const cat of Object.keys (tagsTmp))
-        tagsTmp[cat].sort ((tagA, tagB) => tagA.name < tagB.name ? -1 : 1)
+      for (const cat of Object.keys (tagsTmp) as (keyof typeof tagsTmp)[])
+        tagsTmp[cat].sort ((tagA: Tag, tagB: Tag) => tagA.name < tagB.name ? -1 : 1)
       setTags (tagsTmp)
     }
 

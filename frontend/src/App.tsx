@@ -56,7 +56,7 @@ export default () => {
       <>
 	<Router>
 	  <div className="flex flex-col h-screen w-screen">
-	    <TopNav user={user} setUser={setUser} />
+	    <TopNav user={user} />
 	    <div className="flex flex-1">
 	      <Routes>
 		<Route path="/" element={<Navigate to="/posts" replace />} />

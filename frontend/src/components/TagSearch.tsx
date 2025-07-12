@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react'
 import axios from 'axios'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
+
 import { API_BASE_URL } from '@/config'
+
 import TagSearchBox from './TagSearchBox'
 
 import type { Tag } from '@/types'
@@ -16,34 +18,34 @@ const TagSearch: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState (-1)
   const [suggestionsVsbl, setSuggestionsVsbl] = useState (false)
 
-  const whenChanged = e => {
-    setSearch (e.target.value)
+  const whenChanged = async (ev: React.ChangeEvent<HTMLInputElement>) => {
+    setSearch (ev.target.value)
 
-    const q: string = e.target.value.split (' ').at (-1)
+    const q = ev.target.value.trim ().split (' ').at (-1)
     if (!(q))
       {
         setSuggestions ([])
         return
       }
-    void (axios.get (`${ API_BASE_URL }/tags/autocomplete`, { params: { q } })
-          .then (res => {
-        setSuggestions (res.data)
-        if (suggestions.length)
-          setSuggestionsVsbl (true)
-    }))
+
+    const res = await axios.get (`${ API_BASE_URL }/tags/autocomplete`, { params: { q } })
+    const data = res.data as Tag[]
+    setSuggestions (data)
+    if (suggestions.length)
+      setSuggestionsVsbl (true)
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    switch (e.key)
+  const handleKeyDown = (ev: React.KeyboardEvent<HTMLInputElement>) => {
+    switch (ev.key)
     {
     case 'ArrowDown':
-      e.preventDefault ()
+      ev.preventDefault ()
       setActiveIndex (i => Math.min (i + 1, suggestions.length - 1))
       setSuggestionsVsbl (true)
       break
 
     case 'ArrowUp':
-      e.preventDefault ()
+      ev.preventDefault ()
       setActiveIndex (i => Math.max (i - 1, -1))
       setSuggestionsVsbl (true)
       break
@@ -51,17 +53,17 @@ const TagSearch: React.FC = () => {
     case 'Enter':
       if (activeIndex < 0)
         break
-      e.preventDefault ()
+      ev.preventDefault ()
       const selected = suggestions[activeIndex]
       selected && handleTagSelect (selected)
       break
 
     case 'Escape':
-      e.preventDefault ()
+      ev.preventDefault ()
       setSuggestionsVsbl (false)
       break
     }
-    if (e.key === 'Enter' && (!(suggestionsVsbl) || activeIndex < 0))
+    if (ev.key === 'Enter' && (!(suggestionsVsbl) || activeIndex < 0))
       {
         navigate (`/posts?${ (new URLSearchParams ({ tags: search })).toString () }`)
         setSuggestionsVsbl (false)
@@ -92,7 +94,7 @@ const TagSearch: React.FC = () => {
                onBlur={() => setSuggestionsVsbl (false)}
                onKeyDown={handleKeyDown}
                className="w-full px-3 py-2 border rounded border-gray-600 bg-gray-800 text-white" />
-        <TagSearchBox suggestions={suggestionsVsbl && suggestions.length && suggestions}
+        <TagSearchBox suggestions={suggestionsVsbl && suggestions.length ? suggestions : [] as Tag[]}
                       activeIndex={activeIndex}
                       onSelect={handleTagSelect} />
       </div>)

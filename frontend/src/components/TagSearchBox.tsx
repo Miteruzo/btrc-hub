@@ -1,7 +1,3 @@
-import React, { useEffect, useState } from 'react'
-import axios from 'axios'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { API_BASE_URL } from '@/config'
 import { cn } from '@/lib/utils'
 
 import type { Tag } from '@/types'
@@ -11,14 +7,9 @@ type Props = { suggestions: Tag[]
                onSelect:    (tag: Tag) => void }
 
 
-const TagSearchBox: React.FC = (props: Props) => {
-  const { suggestions, activeIndex, onSelect } = props
-
+export default ({ suggestions, activeIndex, onSelect }: Props) => {
   if (!(suggestions.length))
     return null
-
-  const navigate = useNavigate ()
-  const location = useLocation ()
 
   return (
       <ul className="absolute left-0 right-0 z-50 w-full bg-gray-800 border border-gray-600 rounded shadow">
@@ -31,10 +22,7 @@ const TagSearchBox: React.FC = (props: Props) => {
                 onMouseDown={() => onSelect (tag)}
             >
               {tag.name}
-              {<span className="ml-2 text-sm text-gray-400">{tag.count}</span>}
+              {<span className="ml-2 text-sm text-gray-400">{tag.postCount}</span>}
             </li>))}
       </ul>)
 }
-
-
-export default TagSearchBox

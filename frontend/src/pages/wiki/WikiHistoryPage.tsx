@@ -2,7 +2,7 @@ import axios from 'axios'
 import toCamel from 'camelcase-keys'
 import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 import MainArea from '@/components/layout/MainArea'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
@@ -18,8 +18,11 @@ export default () => {
   const id = query.get ('id')
 
   useEffect (() => {
-    void (axios.get (`${ API_BASE_URL }/wiki/changes`, id && { params: { id } })
-          .then (res => setChanges (toCamel (res.data, { deep: true }))))
+    void (async () => {
+      const res = await axios.get (`${ API_BASE_URL }/wiki/changes`,
+				   { params: { ...(id ? { id } : { }) } })
+      setChanges (toCamel (res.data as any, { deep: true }) as WikiPageChange[])
+    }) ()
   }, [location.search])
 
   return (
