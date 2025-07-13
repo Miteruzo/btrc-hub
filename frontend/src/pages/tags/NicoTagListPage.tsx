@@ -1,35 +1,88 @@
 import axios from 'axios'
 import toCamel from 'camelcase-keys'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 
 import SectionTitle from '@/components/common/SectionTitle'
 import TextArea from '@/components/common/TextArea'
 import MainArea from '@/components/layout/MainArea'
+import { toast } from '@/components/ui/use-toast'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
 
-import type { NicoTag } from '@/types'
+import type { NicoTag, Tag, User } from '@/types'
+
+type Props = { user: User | null }
 
 
-export default () => {
+export default ({ user }: Props) => {
   const [nicoTags, setNicoTags] = useState<NicoTag[]> ([])
+  const [cursor, setCursor] = useState ('')
+  const [loading, setLoading] = useState (false)
   const [editing, setEditing] = useState<{ [key: number]: boolean }> ({ })
   const [rawTags, setRawTags] = useState<{ [key: number]: string }> ({ })
 
+  const loaderRef = useRef<HTMLDivElement | null> (null)
+
+  const memberFlg = ['admin', 'member'].some (r => user?.role === r)
+
+  const loadMore = async (withCursor: boolean) => {
+    setLoading (true)
+
+    const res = await axios.get (`${ API_BASE_URL }/tags/nico`, {
+	params: { ...(withCursor ? { cursor } : { }) } })
+    const data = toCamel (res.data as any, { deep: true }) as { tags:       NicoTag[]
+								nextCursor: string }
+
+    setNicoTags (tags => [...(withCursor ? tags : []), ...data.tags])
+    setCursor (data.nextCursor)
+
+    const newEditing = Object.fromEntries (data.tags.map (t => [t.id, false]))
+    setEditing (editing => ({ ...editing, ...newEditing }))
+
+    const newRawTags = Object.fromEntries (
+	data.tags.map (t => [t.id, t.linkedTags.map (lt => lt.name).join (' ')]))
+    setRawTags (rawTags => ({ ...rawTags, ...newRawTags }))
+
+    setLoading (false)
+  }
+
+  const handleEdit = async (id: number) => {
+    if (editing[id])
+      {
+	const formData = new FormData
+	formData.append ('tags', rawTags[id])
+
+	const res = await axios.put (`${ API_BASE_URL }/tags/nico/${ id }`, formData, { headers: {
+	    'Content-Type':     'multipart/form-data',
+	    'X-Transfer-Code':  localStorage.getItem ('user_code') ?? '' } })
+	const data = toCamel (res.data as any, { deep: true }) as Tag[]
+	setRawTags (rawTags => ({ ...rawTags, [id]: data.map (t => t.name).join (' ') }))
+
+	toast ({ title: '更新しました．' })
+      }
+
+    setEditing (editing => ({ ...editing, [id]: !(editing[id]) }))
+  }
+
+  useEffect(() => {
+    const observer = new IntersectionObserver (entries => {
+      if (entries[0].isIntersecting && !(loading) && cursor)
+	loadMore (true)
+    }, { threshold: 1 })
+
+    const target = loaderRef.current
+    if (target)
+      observer.observe (target)
+
+    return () => {
+      if (target)
+	observer.unobserve (target)
+    }
+  }, [loaderRef, loading])
+
   useEffect (() => {
-    void (async () => {
-      const res = await axios.get (`${ API_BASE_URL }/tags/nico`)
-      const data = toCamel (res.data as any, { deep: true }) as { tags: NicoTag[] }
-
-      setNicoTags (data.tags)
-
-      const newEditing = Object.fromEntries (data.tags.map (t => [t.id, false]))
-      setEditing (editing => ({ ...editing, ...newEditing }))
-
-      const newRawTags = Object.fromEntries (
-	  data.tags.map (t => [t.id, t.linkedTags.map (lt => lt.name).join (' ')]))
-      setRawTags (rawTags => ({ ...rawTags, ...newRawTags }))
-    }) ()
+    setNicoTags ([])
+    loadMore (false)
   }, [])
 
   return (
@@ -43,38 +96,45 @@ export default () => {
 	</div>
 
 	<div className="mt-4">
-	  <table className="table-auto w-full border-collapse">
-	    <thead>
-	      <tr>
-		<th className="p-2 text-left">ニコニコタグ</th>
-		<th className="p-2 text-left">連携タグ</th>
-		<th></th>
-	      </tr>
-	    </thead>
-	    <tbody>
-	      {nicoTags.map (tag => (
-		  <tr key={tag.id}>
-		    <td className="p-2">
-		      {tag.name}
-		    </td>
-		    <td className="p-2">
-		      {editing[tag.id]
-		       ? (
-			  <TextArea value={rawTags[tag.id]} onChange={ev => {
-			    setRawTags (rawTags => ({ ...rawTags, [tag.id]: ev.target.value }))
-			  }} />)
-		       : rawTags[tag.id]}
-		    </td>
-		    <td>
-		      <a href="#" onClick={() => {
-			setEditing (editing => ({ ...editing, [tag.id]: !(editing[tag.id]) }))
-		      }}>
-			{editing[tag.id] ? <span className="text-red-400">更新</span> : '編輯'}
-		      </a>
-		    </td>
-		  </tr>))}
-	    </tbody>
-	  </table>
+	  {nicoTags.length > 0 && (
+	      <table className="table-auto w-full border-collapse mb-4">
+		<thead>
+		  <tr>
+		    <th className="p-2 text-left">ニコニコタグ</th>
+		    <th className="p-2 text-left">連携タグ</th>
+		    {memberFlg && <th></th>}
+		  </tr>
+		</thead>
+		<tbody>
+		  {nicoTags.map (tag => (
+		      <tr key={tag.id}>
+			<td className="p-2">
+			  <a href={`/posts?${ (new URLSearchParams ({ tags: tag.name })).toString () }`}
+			     target="_blank">
+			    {tag.name}
+			  </a>
+			</td>
+			<td className="p-2">
+			  {editing[tag.id]
+			   ? (
+			      <TextArea value={rawTags[tag.id]} onChange={ev => {
+				setRawTags (rawTags => ({ ...rawTags, [tag.id]: ev.target.value }))
+			      }} />)
+			   : rawTags[tag.id]}
+			</td>
+			{memberFlg && (
+			    <td>
+			      <a href="#" onClick={() => handleEdit (tag.id)}>
+			        {editing[tag.id]
+				 ? <span className="text-red-400">更新</span>
+				 : <span>編輯</span>}
+			      </a>
+			    </td>)}
+		      </tr>))}
+		</tbody>
+	      </table>)}
+	  {loading && 'Loading...'}
+	  <div ref={loaderRef} className="h-12"></div>
 	</div>
       </MainArea>)
 }
