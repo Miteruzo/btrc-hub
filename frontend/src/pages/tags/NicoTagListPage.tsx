@@ -124,7 +124,10 @@ export default ({ user }: Props) => {
 			</td>
 			{memberFlg && (
 			    <td>
-			      <a href="#" onClick={() => handleEdit (tag.id)}>
+			      <a href="#" onClick={ev => {
+				ev.preventDefault ()
+				handleEdit (tag.id)
+			      }}>
 			        {editing[tag.id]
 				 ? <span className="text-red-400">更新</span>
 				 : <span>編輯</span>}
