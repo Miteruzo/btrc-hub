@@ -11,8 +11,17 @@ import MainArea from '@/components/layout/MainArea'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
 import { API_BASE_URL, SITE_TITLE } from '@/config'
+import Forbidden from '@/pages/Forbidden'
 
-export default () => {
+import type { User } from '@/types'
+
+type Props = { user: User | null }
+
+
+export default ({ user }: Props) => {
+  if (!(['admin', 'member'].some (r => user?.role === r)))
+    return <Forbidden />
+
   const navigate = useNavigate ()
 
   const [title, setTitle] = useState ('')
