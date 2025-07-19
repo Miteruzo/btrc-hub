@@ -166,8 +166,7 @@ export default ({ user }: Props) => {
 	    return (
 		<div className={className}>
 		  <Link to="/posts" className={subClass}>一覧</Link>
-		  {['admin', 'member'].some (r => user?.role === r) && (
-		      <Link to="/posts/new" className={subClass}>投稿追加</Link>)}
+		  <Link to="/posts/new" className={subClass}>投稿追加</Link>
 		  <Link to="/wiki/ヘルプ:広場" className={subClass}>ヘルプ</Link>
 		</div>)
 	  case Menu.Tag:

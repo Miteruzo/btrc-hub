@@ -64,7 +64,7 @@ export default ({ posts }: Props) => {
 		  </li>))) : [])}
 	</ul>
 	<SectionTitle>関聯</SectionTitle>
-	{posts.length && (
+	{posts.length > 0 && (
 	    <a href="#"
 	       onClick={ev => {
 		 ev.preventDefault ()
