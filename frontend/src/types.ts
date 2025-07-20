@@ -2,9 +2,8 @@ import { CATEGORIES, USER_ROLES, ViewFlagBehavior } from '@/consts'
 
 export type Category = typeof CATEGORIES[number]
 
-export type NicoTag = {
-    id:         number
-    name:       string
+export type NicoTag = Tag & {
+    category:   'nico'
     linkedTags: Tag[] }
 
 export type Post = {

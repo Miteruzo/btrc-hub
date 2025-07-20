@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 
+import TagLink from '@/components/TagLink'
 import TagSearch from '@/components/TagSearch'
 import SubsectionTitle from '@/components/common/SubsectionTitle'
 import SidebarComponent from '@/components/layout/SidebarComponent'
@@ -14,47 +14,48 @@ type Props = { post: Post | null }
 
 
 export default ({ post }: Props) => {
-  const [tags, setTags] = useState({ } as TagByCategory)
+  const [tags, setTags] = useState ({ } as TagByCategory)
 
-  const categoryNames: Partial<{ [key in Category]: string }> = {
-      general:    '一般',
+  const categoryNames: Record<Category, string> = {
       deerjikist: 'ニジラー',
+      meme:       '原作・ネタ元・ミーム等',
+      character:  'キャラクター',
+      general:    '一般',
+      material:   '素材',
+      meta:       'メタタグ',
       nico:       'ニコニコタグ' }
 
   useEffect (() => {
     if (!(post))
       return
 
-    const fetchTags = () => {
-      const tagsTmp = { } as TagByCategory
-      for (const tag of post.tags)
-        {
-          if (!(tag.category in tagsTmp))
-            tagsTmp[tag.category] = []
-          tagsTmp[tag.category].push (tag)
-        }
-      for (const cat of Object.keys (tagsTmp) as (keyof typeof tagsTmp)[])
-        tagsTmp[cat].sort ((tagA: Tag, tagB: Tag) => tagA.name < tagB.name ? -1 : 1)
-      setTags (tagsTmp)
-    }
+    const tagsTmp = { } as TagByCategory
 
-    fetchTags ()
+    for (const tag of post.tags)
+      {
+	if (!(tag.category in tagsTmp))
+	  tagsTmp[tag.category] = []
+	tagsTmp[tag.category].push (tag)
+      }
+
+    for (const cat of Object.keys (tagsTmp) as (keyof typeof tagsTmp)[])
+      tagsTmp[cat].sort ((tagA: Tag, tagB: Tag) => tagA.name < tagB.name ? -1 : 1)
+
+    setTags (tagsTmp)
   }, [post])
 
   return (
       <SidebarComponent>
-        <TagSearch />
-        {CATEGORIES.map ((cat: Category) => cat in tags && (
-            <div className="my-3" key={cat}>
-              <SubsectionTitle>{categoryNames[cat]}</SubsectionTitle>
-              <ul>
-                {tags[cat].map (tag => (
-                    <li key={tag.id} className="mb-1">
-                      <Link to={`/posts?${ (new URLSearchParams ({ tags: tag.name })).toString () }`}>
-                        {tag.name}
-                      </Link>
-                    </li>))}
-              </ul>
-            </div>))}
+	<TagSearch />
+	{CATEGORIES.map ((cat: Category) => cat in tags && (
+	    <div className="my-3" key={cat}>
+	      <SubsectionTitle>{categoryNames[cat]}</SubsectionTitle>
+	      <ul>
+		{tags[cat].map ((tag, i) => (
+		    <li key={i} className="mb-1">
+		      <TagLink tag={tag} />
+		    </li>))}
+	      </ul>
+	    </div>))}
       </SidebarComponent>)
 }
