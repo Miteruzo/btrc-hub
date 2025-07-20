@@ -58,7 +58,7 @@ export default ({ user }: Props) => {
 	    'X-Transfer-Code':  localStorage.getItem ('user_code') ?? '' } })
 	const data = toCamel (res.data as any, { deep: true }) as Tag[]
 	setNicoTags (nicoTags => {
-	  nicoTags.find (t => t.id === id).linkedTags = data
+	  nicoTags.find (t => t.id === id)!.linkedTags = data
 	  return [...nicoTags]
 	})
 	setRawTags (rawTags => ({ ...rawTags, [id]: data.map (t => t.name).join (' ') }))
