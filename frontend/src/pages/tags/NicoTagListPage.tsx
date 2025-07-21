@@ -136,7 +136,11 @@ export default ({ user }: Props) => {
 				handleEdit (tag.id)
 			      }}>
 			        {editing[tag.id]
-				 ? <span className="text-red-400">更新</span>
+				 ? (
+				    <span className="text-red-600 hover:text-red-400
+						     dark:text-red-300 dark:hover:text-red-100">
+				      更新
+				    </span>)
 				 : <span>編輯</span>}
 			      </a>
 			    </td>)}

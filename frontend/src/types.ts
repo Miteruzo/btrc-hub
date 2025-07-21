@@ -1,6 +1,16 @@
+import React from 'react'
+
 import { CATEGORIES, USER_ROLES, ViewFlagBehavior } from '@/consts'
 
 export type Category = typeof CATEGORIES[number]
+
+export type Menu = MenuItem[]
+
+export type MenuItem = {
+    name:     string
+    to:       string
+    base?:    string
+    subMenu:  SubMenuItem[] }
 
 export type NicoTag = Tag & {
     category:   'nico'
@@ -14,6 +24,14 @@ export type Post = {
     thumbnailBase:  string
     tags:           Tag[]
     viewed:         boolean }
+
+export type SubMenuItem = {
+    component:  React.ReactNode
+    visible:    boolean
+    } | {
+    name:     string
+    to:       string
+    visible?: boolean }
 
 export type Tag = {
     id:         number
