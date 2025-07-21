@@ -94,13 +94,16 @@ export default () => {
 	      {posts.length
 	       ? (
 		  <div className="flex flex-wrap gap-4 gap-y-8 p-4 justify-between">
-		  {posts.map (post => (
+		  {posts.map ((post, i) => (
 		      <Link to={`/posts/${ post.id }`}
 			    key={post.id}
 			    className="w-40 h-40 overflow-hidden rounded-lg shadow-md hover:shadow-lg">
 			<img src={post.thumbnail || post.thumbnailBase || undefined}
 			     alt={post.title || post.url}
 			     title={post.title || post.url || undefined}
+			     loading="eager"
+			     fetchPriority="high"
+			     decoding="async"
 			     className="object-none w-full h-full" />
 		      </Link>))}
 		  </div>)
