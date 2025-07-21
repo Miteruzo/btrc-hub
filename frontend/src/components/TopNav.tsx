@@ -33,7 +33,7 @@ export default ({ user }: Props) => {
 	  { name: 'タグ一覧', to: '/tags', visible: false },
 	  { name: '別名タグ', to: '/tags/aliases', visible: false },
 	  { name: '上位タグ', to: '/tags/implications', visible: false },
-	  { name: 'ニコニコ連携', to: '/tags/posts' },
+	  { name: 'ニコニコ連携', to: '/tags/nico' },
 	  { name: 'タグのつけ方', to: '/wiki/ヘルプ:タグのつけ方' },
 	  { name: 'ヘルプ', to: '/wiki/ヘルプ:タグ' }] },
       { name: 'Wiki', to: '/wiki/ヘルプ:ホーム', base: '/wiki', subMenu: [
