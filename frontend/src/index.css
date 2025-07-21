@@ -11,11 +11,11 @@
 
   a
   {
-    @apply text-blue-600 dark:text-blue-300;
+    @apply text-blue-700 dark:text-blue-300;
   }
   a:hover
   {
-    @apply text-blue-400 dark:text-blue-100;
+    @apply text-blue-500 dark:text-blue-100;
   }
 }
 
