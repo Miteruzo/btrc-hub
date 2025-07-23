@@ -85,9 +85,9 @@ export default () => {
 	     : `${ SITE_TITLE }　〜 ぼざろクリーチャーシリーズ綜合リンク集サイト`}
 	  </title>
 	</Helmet>
-	<div className="hidden md:block">
-	  <TagSidebar posts={posts.slice (0, 20)} />
-	</div>
+
+	<TagSidebar posts={posts.slice (0, 20)} />
+
 	<MainArea>
 	  <TabGroup>
 	    <Tab name="広場">
@@ -120,8 +120,5 @@ export default () => {
 		</Tab>)}
 	  </TabGroup>
 	</MainArea>
-	<div className="md:hidden">
-	  <TagSidebar posts={posts.slice (0, 20)} />
-	</div>
       </div>)
 }

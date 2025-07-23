@@ -85,7 +85,7 @@ const TagSearch: React.FC = () => {
   }, [location.search])
 
   return (
-      <div className="relative w-full mb-4">
+      <div className="relative w-full">
         <input type="text"
                placeholder="タグ検索..."
                value={search}
