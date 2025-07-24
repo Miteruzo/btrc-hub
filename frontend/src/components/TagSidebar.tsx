@@ -91,7 +91,9 @@ export default ({ posts }: Props) => {
 	      </a>)}
 	</div>
 	<a href="#"
-	   className="md:hidden block my-2 text-center text-sm text-gray-500"
+	   className="md:hidden block my-2 text-center text-sm
+		      text-gray-500 hover:text-gray-400
+		      dark:text-gray-300 dark:hover:text-gray-100"
 	   onClick={ev => {
 	     ev.preventDefault ()
 	     setTagsVsbl (!(tagsVsbl))
