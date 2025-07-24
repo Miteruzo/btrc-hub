@@ -46,8 +46,8 @@ export default ({ visible, onVisibleChange, setUser }: Props) => {
 
   return (
       <Dialog open={visible} onOpenChange={onVisibleChange}>
-        <DialogContent className="space-y-6">
-          <DialogTitle>ほかのブラウザから引継ぐ</DialogTitle>
+	<DialogContent>
+	  <DialogTitle>ほかのブラウザから引継ぐ</DialogTitle>
 	  <div className="flex gap-2">
 	    <Input placeholder="引継ぎコードを入力"
 		   value={inputCode}

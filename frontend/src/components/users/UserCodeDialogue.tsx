@@ -2,8 +2,8 @@ import axios from 'axios'
 
 import { Button } from '@/components/ui/button'
 import { Dialog,
-         DialogContent,
-         DialogTitle } from '@/components/ui/dialog'
+	 DialogContent,
+	 DialogTitle } from '@/components/ui/dialog'
 import { toast } from '@/components/ui/use-toast'
 import { API_BASE_URL } from '@/config'
 
@@ -37,8 +37,8 @@ export default ({ visible, onVisibleChange, user, setUser }: Props) => {
 
   return (
       <Dialog open={visible} onOpenChange={onVisibleChange}>
-        <DialogContent className="space-y-6">
-          <DialogTitle>引継ぎコード</DialogTitle>
+	<DialogContent>
+	  <DialogTitle>引継ぎコード</DialogTitle>
 	  <div>
 	    <p>あなたの引継ぎコードはこちらです：</p>
 	    <div className="m-2">{user?.inheritanceCode}</div>
