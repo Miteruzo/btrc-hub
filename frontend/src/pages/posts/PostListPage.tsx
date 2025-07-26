@@ -76,6 +76,8 @@ export default () => {
 	  containerRef.current.scrollTop = scroll
 
 	loadMore (true)
+
+	sessionStorage.removeItem ('posts')
       }
     else
       {
