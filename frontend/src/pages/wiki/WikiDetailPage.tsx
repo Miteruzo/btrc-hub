@@ -102,20 +102,25 @@ export default () => {
 	{(wikiPage && version) && (
 	    <div className="text-sm flex gap-3 items-center justify-center border border-gray-700 rounded px-2 py-1 mb-4">
 	      {wikiPage.pred ? (
-		  <Link to={`/wiki/${ title }?version=${ wikiPage.pred }`}>
+		  <Link to={`/wiki/${ encodeURIComponent (title) }?version=${ wikiPage.pred }`}>
 		    &lt; 古
-		  </Link>) : <>(最古)</>}
+		  </Link>) : '(最古)'}
 
 	      <span>{wikiPage.updatedAt}</span>
 
 	      {wikiPage.succ ? (
-		  <Link to={`/wiki/${ title }?version=${ wikiPage.succ }`}>
+		  <Link to={`/wiki/${ encodeURIComponent (title) }?version=${ wikiPage.succ }`}>
 		    新 &gt;
-		  </Link>) : <>(最新)</>}
+		  </Link>) : '(最新)'}
 	    </div>)}
 
 	<PageTitle>
-	  <TagLink tag={tag} withWiki={false} withCount={false} />
+	  <TagLink tag={tag}
+		   withWiki={false}
+		   withCount={false}
+		   to={version
+		       ? `/wiki/${ encodeURIComponent (title) }`
+		       : undefined} />
 	</PageTitle>
 	<div className="prose mx-auto p-4">
 	  {wikiPage === undefined
@@ -123,7 +128,7 @@ export default () => {
 	   : <WikiBody body={wikiPage?.body || `このページは存在しません。[新規作成してください](/wiki/new?title=${ encodeURIComponent (title) })。`} />}
 	</div>
 
-	{posts.length > 0 && (
+	{(!(version) && posts.length > 0) && (
 	    <TabGroup>
 	      <Tab name="広場">
 		<PostList posts={posts} />
