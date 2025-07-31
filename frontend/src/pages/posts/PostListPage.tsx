@@ -129,11 +129,11 @@ export default () => {
 	      {loading && 'Loading...'}
 	      <div ref={loaderRef} className="h-12"></div>
 	    </Tab>
-	    {(wikiPage && wikiPage.body) && (
-		<Tab name="Wiki" init={!(posts.length)}>
-		  <WikiBody body={wikiPage.body} />
+	    {tags.length === 1 && (
+		<Tab name="Wiki">
+		  <WikiBody body={wikiPage?.body} title={tags[0]} />
 		  <div className="my-2">
-		    <Link to={`/wiki/${ encodeURIComponent (wikiPage.title) }`}>
+		    <Link to={`/wiki/${ encodeURIComponent (tags[0]) }`}>
 		      Wiki を見る
 		    </Link>
 		  </div>

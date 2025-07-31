@@ -123,7 +123,7 @@ export default () => {
 	<div className="prose mx-auto p-4">
 	  {wikiPage === undefined
 	   ? 'Loading...'
-	   : <WikiBody body={wikiPage?.body || `このページは存在しません。[新規作成してください](/wiki/new?title=${ encodeURIComponent (title) })。`} />}
+	   : <WikiBody body={wikiPage?.body} title={title} />}
 	</div>
 
 	{(!(version) && posts.length > 0) && (
