@@ -8,6 +8,8 @@
   RewriteEngine On
   RewriteBase /
 
+  # routes #
+
   RewriteCond %{REQUEST_URI} !^/api
   RewriteCond %{REQUEST_URI} !^/sitemap\.xml
   RewriteCond %{REQUEST_FILENAME} !-f

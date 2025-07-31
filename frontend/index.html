@@ -6,21 +6,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="ぼざクリ ぼざろクリーチャーシリーズ 伊地知ニジカ リンク集 Wiki ニコニコ" />
     <title>ぼざクリ タグ広場　〜 ぼざろクリーチャーシリーズ綜合リンク集</title>
-    <script type="application/ld+json">
-    {
-    "@context": "http://schema.org",
-    "@type": "WebSite",
-    "url": "https://hub.nizika.monster",
-    "potentialAction": {
-     "@type": "SearchAction",
-     "target": "https://hub.nizika.monster/posts?tags={search_term}",
-     "query-input": "required name=search_term"
-     }
-    }
-    </script>
+    <!-- helmet -->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="flex flex-col h-screen w-screen">
+        <nav class="px-3 flex justify-between items-center w-full min-h-[48px]
+                    bg-yellow-200 dark:bg-red-975 md:bg-yellow-50">
+          <div class="flex items-center gap-2 h-full">
+            <a class="mx-4 text-xl font-bold text-pink-600 hover:text-pink-400
+                      dark:text-pink-300 dark:hover:text-pink-100"
+               href="/">
+              ぼざクリ タグ広場
+            </a>
+            <a class="hidden md:flex h-full items-center px-2" href="/posts">広場</a>
+            <a class="hidden md:flex h-full items-center px-2" href="/tags">タグ</a>
+            <a class="hidden md:flex h-full items-center px-2" href="/wiki/ヘルプ:ホーム">Wiki</a>
+            <a class="hidden md:flex h-full items-center px-2" href="/users">ユーザ</a>
+          </div>
+          <a href="#" class="md:hidden ml-auto pr-4
+                             text-pink-600 hover:text-pink-400
+                             dark:text-pink-300 dark:hover:text-pink-100">
+            Menu
+          </a>
+        </nav>
+      </div>
+      <!-- outlet -->
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
