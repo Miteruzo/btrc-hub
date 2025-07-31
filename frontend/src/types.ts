@@ -23,7 +23,8 @@ export type Post = {
     thumbnail:      string
     thumbnailBase:  string
     tags:           Tag[]
-    viewed:         boolean }
+    viewed:         boolean
+    related:        Post[] }
 
 export type SubMenuItem = {
     component:  React.ReactNode
