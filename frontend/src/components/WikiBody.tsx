@@ -35,6 +35,10 @@ export default ({ title, body }: Props) => {
   }, [])
 
   useEffect (() => {
+    setRealBody ('')
+  }, [body])
+
+  useEffect (() => {
     if (!(body))
       return
 
