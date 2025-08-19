@@ -98,6 +98,7 @@ export default () => {
       <MainArea>
 	<Helmet>
 	  <title>{`${ title } Wiki | ${ SITE_TITLE }`}</title>
+	  {!(wikiPage?.body) && <meta name="robots" content="noindex" />}
 	</Helmet>
 
 	{(wikiPage && version) && (
