@@ -3,13 +3,15 @@ import { Link } from 'react-router-dom'
 import Separator from '@/components/MenuSeparator'
 import { cn } from '@/lib/utils'
 
+import type { FC } from 'react'
+
 import type { User } from '@/types'
 
 type Props = { user:  User | null,
 	       sp?:   boolean }
 
 
-export default ({ user, sp }: Props) => {
+export default (({ user, sp }: Props) => {
   if (!(user))
     return
 
@@ -27,4 +29,4 @@ export default ({ user, sp }: Props) => {
 	  {user.name || '名もなきニジラー'}
 	</Link>
       </>)
-}
+}) satisfies FC<Props>

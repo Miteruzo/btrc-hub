@@ -6,10 +6,12 @@ import { API_BASE_URL } from '@/config'
 
 import TagSearchBox from './TagSearchBox'
 
+import type { FC } from 'react'
+
 import type { Tag } from '@/types'
 
 
-const TagSearch: React.FC = () => {
+export default (() => {
   const location = useLocation ()
   const navigate = useNavigate ()
 
@@ -24,8 +26,8 @@ const TagSearch: React.FC = () => {
     const q = ev.target.value.trim ().split (' ').at (-1)
     if (!(q))
       {
-        setSuggestions ([])
-        return
+	setSuggestions ([])
+	return
       }
 
     const res = await axios.get (`${ API_BASE_URL }/tags/autocomplete`, { params: { q } })
@@ -52,7 +54,7 @@ const TagSearch: React.FC = () => {
 
     case 'Enter':
       if (activeIndex < 0)
-        break
+	break
       ev.preventDefault ()
       const selected = suggestions[activeIndex]
       selected && handleTagSelect (selected)
@@ -65,8 +67,8 @@ const TagSearch: React.FC = () => {
     }
     if (ev.key === 'Enter' && (!(suggestionsVsbl) || activeIndex < 0))
       {
-        navigate (`/posts?${ (new URLSearchParams ({ tags: search })).toString () }`)
-        setSuggestionsVsbl (false)
+	navigate (`/posts?${ (new URLSearchParams ({ tags: search })).toString () }`)
+	setSuggestionsVsbl (false)
       }
   }
 
@@ -86,18 +88,16 @@ const TagSearch: React.FC = () => {
 
   return (
       <div className="relative w-full">
-        <input type="text"
-               placeholder="タグ検索..."
-               value={search}
-               onChange={whenChanged}
-               onFocus={() => setSuggestionsVsbl (true)}
-               onBlur={() => setSuggestionsVsbl (false)}
-               onKeyDown={handleKeyDown}
-               className="w-full px-3 py-2 border rounded dark:border-gray-600 dark:bg-gray-800 dark:text-white"/>
-        <TagSearchBox suggestions={suggestionsVsbl && suggestions.length ? suggestions : [] as Tag[]}
-                      activeIndex={activeIndex}
-                      onSelect={handleTagSelect}/>
+	<input type="text"
+	       placeholder="タグ検索..."
+	       value={search}
+	       onChange={whenChanged}
+	       onFocus={() => setSuggestionsVsbl (true)}
+	       onBlur={() => setSuggestionsVsbl (false)}
+	       onKeyDown={handleKeyDown}
+	       className="w-full px-3 py-2 border rounded dark:border-gray-600 dark:bg-gray-800 dark:text-white"/>
+	<TagSearchBox suggestions={suggestionsVsbl && suggestions.length ? suggestions : [] as Tag[]}
+		      activeIndex={activeIndex}
+		      onSelect={handleTagSelect}/>
       </div>)
-}
-
-export default TagSearch
+}) satisfies FC

@@ -6,6 +6,8 @@ import SubsectionTitle from '@/components/common/SubsectionTitle'
 import SidebarComponent from '@/components/layout/SidebarComponent'
 import { CATEGORIES } from '@/consts'
 
+import type { FC } from 'react'
+
 import type { Category, Post, Tag } from '@/types'
 
 type TagByCategory = { [key in Category]: Tag[] }
@@ -13,7 +15,7 @@ type TagByCategory = { [key in Category]: Tag[] }
 type Props = { post: Post | null }
 
 
-export default ({ post }: Props) => {
+export default (({ post }: Props) => {
   const [tags, setTags] = useState ({ } as TagByCategory)
 
   const categoryNames: Record<Category, string> = {
@@ -58,4 +60,4 @@ export default ({ post }: Props) => {
 	      </ul>
 	    </div>))}
       </SidebarComponent>)
-}
+}) satisfies FC<Props>

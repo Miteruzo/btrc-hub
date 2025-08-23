@@ -20,10 +20,12 @@ import WikiHistoryPage from '@/pages/wiki/WikiHistoryPage'
 import WikiNewPage from '@/pages/wiki/WikiNewPage'
 import WikiSearchPage from '@/pages/wiki/WikiSearchPage'
 
+import type { FC } from 'react'
+
 import type { User } from '@/types'
 
 
-export default () => {
+export default (() => {
   const [user, setUser] = useState<User | null> (null)
   const [status, setStatus] = useState (200)
 
@@ -91,4 +93,4 @@ export default () => {
 	</div>
 	<Toaster/>
       </BrowserRouter>)
-}
+}) satisfies FC

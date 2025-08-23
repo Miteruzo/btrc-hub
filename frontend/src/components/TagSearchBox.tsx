@@ -1,5 +1,7 @@
 import { cn } from '@/lib/utils'
 
+import type { FC } from 'react'
+
 import type { Tag } from '@/types'
 
 type Props = { suggestions: Tag[]
@@ -7,7 +9,7 @@ type Props = { suggestions: Tag[]
 	       onSelect:    (tag: Tag) => void }
 
 
-export default ({ suggestions, activeIndex, onSelect }: Props) => {
+export default (({ suggestions, activeIndex, onSelect }: Props) => {
   if (!(suggestions.length))
     return
 
@@ -25,4 +27,4 @@ export default ({ suggestions, activeIndex, onSelect }: Props) => {
 	      {<span className="ml-2 text-sm text-gray-400">{tag.postCount}</span>}
 	    </li>))}
       </ul>)
-}
+}) satisfies FC<Props>

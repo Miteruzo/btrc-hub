@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { LIGHT_COLOUR_SHADE, DARK_COLOUR_SHADE, TAG_COLOUR } from '@/consts'
 import { cn } from '@/lib/utils'
 
-import type { ComponentProps, HTMLAttributes } from 'react'
+import type { ComponentProps, FC, HTMLAttributes } from 'react'
 
 import type { Tag } from '@/types'
 
@@ -20,11 +20,11 @@ type PropsWithoutLink =
 type Props = PropsWithLink | PropsWithoutLink
 
 
-export default ({ tag,
-		  linkFlg   = true,
-		  withWiki  = true,
-		  withCount = true,
-		  ...props }: Props) => {
+export default (({ tag,
+		   linkFlg   = true,
+		   withWiki  = true,
+		   withCount = true,
+		   ...props }: Props) => {
   const spanClass = cn (
       `text-${ TAG_COLOUR[tag.category] }-${ LIGHT_COLOUR_SHADE }`,
       `dark:text-${ TAG_COLOUR[tag.category] }-${ DARK_COLOUR_SHADE }`)
@@ -57,4 +57,4 @@ export default ({ tag,
 	{withCount && (
 	    <span className="ml-1">{tag.postCount}</span>)}
       </>)
-}
+}) satisfies FC<Props>
