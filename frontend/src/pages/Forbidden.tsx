@@ -1,4 +1,4 @@
 import ErrorScreen from '@/components/ErrorScreen'
 
 
-export default () => <ErrorScreen status={403} />
+export default () => <ErrorScreen status={403}/>

@@ -107,5 +107,5 @@ export default (props: Props) => {
 	      height={height}
 	      style={margedStyle}
 	      allowFullScreen
-	      allow="autoplay" />)
+	      allow="autoplay"/>)
 }

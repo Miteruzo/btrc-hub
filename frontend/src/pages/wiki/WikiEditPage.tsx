@@ -21,7 +21,7 @@ type Props = { user: User | null }
 
 export default ({ user }: Props) => {
   if (!(['admin', 'member'].some (r => user?.role === r)))
-    return <Forbidden />
+    return <Forbidden/>
 
   const { id } = useParams ()
 
@@ -73,7 +73,7 @@ export default ({ user }: Props) => {
 	    <input type="text"
 		   value={title}
 		   onChange={e => setTitle (e.target.value)}
-		   className="w-full border p-2 rounded" />
+		   className="w-full border p-2 rounded"/>
 	  </div>
 
 	  {/* 本文 */}
@@ -82,7 +82,7 @@ export default ({ user }: Props) => {
 	    <MdEditor value={body}
 		      style={{ height: '500px' }}
 		      renderHTML={text => mdParser.render (text)}
-		      onChange={({ text }) => setBody (text)} />
+		      onChange={({ text }) => setBody (text)}/>
 	  </div>
 
 	  {/* 送信 */}

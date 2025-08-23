@@ -21,7 +21,7 @@ export default ({ children, checkBox }: Props) => {
         <label className="flex items-center block gap-1">
           <input type="checkbox"
                  checked={checkBox.checked}
-                 onChange={checkBox.onChange} />
+                 onChange={checkBox.onChange}/>
           {checkBox.label}
         </label>
       </div>)

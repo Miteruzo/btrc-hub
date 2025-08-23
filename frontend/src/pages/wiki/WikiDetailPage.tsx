@@ -98,7 +98,7 @@ export default () => {
       <MainArea>
 	<Helmet>
 	  <title>{`${ title } Wiki | ${ SITE_TITLE }`}</title>
-	  {!(wikiPage?.body) && <meta name="robots" content="noindex" />}
+	  {!(wikiPage?.body) && <meta name="robots" content="noindex"/>}
 	</Helmet>
 
 	{(wikiPage && version) && (
@@ -120,18 +120,18 @@ export default () => {
 	  <TagLink tag={tag}
 		   withWiki={false}
 		   withCount={false}
-		   {...(version && { to: `/wiki/${ encodeURIComponent (title) }` })} />
+		   {...(version && { to: `/wiki/${ encodeURIComponent (title) }` })}/>
 	</PageTitle>
 	<div className="prose mx-auto p-4">
 	  {wikiPage === undefined
 	   ? 'Loading...'
-	   : <WikiBody title={title} body={wikiPage?.body} />}
+	   : <WikiBody title={title} body={wikiPage?.body}/>}
 	</div>
 
 	{(!(version) && posts.length > 0) && (
 	    <TabGroup>
 	      <Tab name="広場">
-		<PostList posts={posts} />
+		<PostList posts={posts}/>
 	      </Tab>
 	    </TabGroup>)}
       </MainArea>)

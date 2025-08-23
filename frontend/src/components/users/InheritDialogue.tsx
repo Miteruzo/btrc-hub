@@ -51,7 +51,7 @@ export default ({ visible, onVisibleChange, setUser }: Props) => {
 	  <div className="flex gap-2">
 	    <Input placeholder="引継ぎコードを入力"
 		   value={inputCode}
-		   onChange={ev => setInputCode (ev.target.value)} />
+		   onChange={ev => setInputCode (ev.target.value)}/>
 	    <Button onClick={handleTransfer}>引継ぐ</Button>
 	  </div>
 	</DialogContent>

@@ -55,7 +55,7 @@ export default ({ user, setUser }: Props) => {
   return (
       <MainArea>
 	<Helmet>
-	  <meta name="robots" content="noindex" />
+	  <meta name="robots" content="noindex"/>
 	  <title>設定 | {SITE_TITLE}</title>
 	</Helmet>
 
@@ -71,7 +71,7 @@ export default ({ user, setUser }: Props) => {
 			 className="w-full border rounded p-2"
 			 value={name}
 			 placeholder="名もなきニジラー"
-			 onChange={ev => setName (ev.target.value)} />
+			 onChange={ev => setName (ev.target.value)}/>
 		  {(user && !(user.name)) && (
 		      <p className="mt-1 text-sm text-red-500">
 			名前が未設定のアカウントは 30 日間アクセスしないと削除されます!!!!
@@ -104,10 +104,10 @@ export default ({ user, setUser }: Props) => {
 	<UserCodeDialogue visible={userCodeVsbl}
 			  onVisibleChange={setUserCodeVsbl}
 			  user={user}
-			  setUser={setUser} />
+			  setUser={setUser}/>
 
 	<InheritDialogue visible={inheritVsbl}
 			 onVisibleChange={setInheritVsbl}
-			 setUser={setUser} />
+			 setUser={setUser}/>
       </MainArea>)
 }

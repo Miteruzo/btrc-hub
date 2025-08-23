@@ -58,14 +58,14 @@ export default ({ posts }: Props) => {
 
   return (
       <SidebarComponent>
-	<TagSearch />
+	<TagSearch/>
 	<div className={cn (!(tagsVsbl) && 'hidden', 'md:block mt-4')}>
 	  <SectionTitle>タグ</SectionTitle>
 	  <ul>
 	    {CATEGORIES.flatMap (cat => cat in tags ? (
 		tags[cat].map (tag => (
 		    <li key={tag.id} className="mb-1">
-		      <TagLink tag={tag} />
+		      <TagLink tag={tag}/>
 		    </li>))) : [])}
 	  </ul>
 	  <SectionTitle>関聯</SectionTitle>

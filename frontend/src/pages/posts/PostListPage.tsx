@@ -111,7 +111,7 @@ export default () => {
 	  </title>
 	</Helmet>
 
-	<TagSidebar posts={posts.slice (0, 20)} />
+	<TagSidebar posts={posts.slice (0, 20)}/>
 
 	<MainArea>
 	  <TabGroup>
@@ -124,14 +124,14 @@ export default () => {
 			scroll: containerRef.current?.scrollTop ?? 0 }
 		    sessionStorage.setItem (`posts:${ tagsQuery }`,
 					    JSON.stringify (statesToSave))
-		  }} />)
+		  }}/>)
 	       : !(loading) && '広場には何もありませんよ．'}
 	      {loading && 'Loading...'}
 	      <div ref={loaderRef} className="h-12"></div>
 	    </Tab>
 	    {tags.length === 1 && (
 		<Tab name="Wiki">
-		  <WikiBody title={tags[0]} body={wikiPage?.body} />
+		  <WikiBody title={tags[0]} body={wikiPage?.body}/>
 		  <div className="my-2">
 		    <Link to={`/wiki/${ encodeURIComponent (tags[0]) }`}>
 		      Wiki を見る

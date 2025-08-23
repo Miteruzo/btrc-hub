@@ -46,14 +46,14 @@ export default ({ post }: Props) => {
 
   return (
       <SidebarComponent>
-	<TagSearch />
+	<TagSearch/>
 	{CATEGORIES.map ((cat: Category) => cat in tags && (
 	    <div className="my-3" key={cat}>
 	      <SubsectionTitle>{categoryNames[cat]}</SubsectionTitle>
 	      <ul>
 		{tags[cat].map ((tag, i) => (
 		    <li key={i} className="mb-1">
-		      <TagLink tag={tag} />
+		      <TagLink tag={tag}/>
 		    </li>))}
 	      </ul>
 	    </div>))}

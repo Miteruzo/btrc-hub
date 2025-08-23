@@ -42,7 +42,7 @@ export default () => {
 	      diff.diff.map (d => (
 		  <span className={cn (d.type === 'added' && 'bg-green-200 dark:bg-green-800',
 				       d.type === 'removed' && 'bg-red-200 dark:bg-red-800')}>
-		    {d.content == '\n' ? <br /> : d.content}
+		    {d.content == '\n' ? <br/> : d.content}
 		  </span>)))
 	   : 'Loading...'}
 	</div>

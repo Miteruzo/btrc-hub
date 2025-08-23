@@ -41,7 +41,7 @@ export default ({ user }: Props) => {
 	  { name: '新規', to: '/wiki/new' },
 	  { name: '全体履歴', to: '/wiki/changes' },
 	  { name: 'ヘルプ', to: '/wiki/ヘルプ:Wiki' },
-	  { component: <Separator />, visible: wikiPageFlg },
+	  { component: <Separator/>, visible: wikiPageFlg },
 	  { name: `広場 (${ postCount || 0 })`, to: `/posts?tags=${ wikiTitle }`,
 	    visible: wikiPageFlg },
 	  { name: '履歴', to: `/wiki/changes?id=${ wikiId }`, visible: wikiPageFlg },
@@ -108,7 +108,7 @@ export default ({ user }: Props) => {
 	    ))}
 	  </div>
 
-	  <TopNavUser user={user} />
+	  <TopNavUser user={user}/>
 
 	  <a href="#"
 	     className="md:hidden ml-auto pr-4
@@ -136,7 +136,7 @@ export default ({ user }: Props) => {
 
 	<div className={cn (menuOpen ? 'flex flex-col md:hidden' : 'hidden',
 			    'bg-yellow-200 dark:bg-red-975 items-start')}>
-	  <Separator />
+	  <Separator/>
 	  {menu.map ((item, i) => (
 	      <Fragment key={i}>
 		<Link to={i === openItemIdx ? item.to : '#'}
@@ -163,8 +163,8 @@ export default ({ user }: Props) => {
 			  {subItem.name}
 			</Link>)))}
 	      </Fragment>))}
-	  <TopNavUser user={user} sp />
-	  <Separator />
+	  <TopNavUser user={user} sp/>
+	  <Separator/>
 	</div>
       </>)
 }

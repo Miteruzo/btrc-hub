@@ -39,14 +39,14 @@ export default ({ post, onSave }: Props) => {
 	  <input type="text"
 		 className="w-full border rounded p-2"
 		 value={title}
-		 onChange={e => setTitle (e.target.value)} />
+		 onChange={e => setTitle (e.target.value)}/>
 	</div>
 
 	{/* タグ */}
 	<div>
 	  <label className="block font-semibold">タグ</label>
 	  <TextArea value={tags}
-		    onChange={ev => setTags (ev.target.value)} />
+		    onChange={ev => setTags (ev.target.value)}/>
 	</div>
 
 	{/* 送信 */}

@@ -114,19 +114,19 @@ export default ({ user }: Props) => {
 		  {nicoTags.map ((tag, i) => (
 		      <tr key={i}>
 			<td className="p-2">
-			  <TagLink tag={tag} withWiki={false} withCount={false} />
+			  <TagLink tag={tag} withWiki={false} withCount={false}/>
 			</td>
 			<td className="p-2">
 			  {editing[tag.id]
 			   ? (
 			      <TextArea value={rawTags[tag.id]} onChange={ev => {
 				setRawTags (rawTags => ({ ...rawTags, [tag.id]: ev.target.value }))
-			      }} />)
+			      }}/>)
 			   : tag.linkedTags.map((lt, j) => (
 			      <span key={j} className="mr-2">
 				<TagLink tag={lt}
 					 linkFlg={false}
-					 withCount={false} />
+					 withCount={false}/>
 			      </span>))}
 			</td>
 			{memberFlg && (

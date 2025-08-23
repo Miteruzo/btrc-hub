@@ -21,7 +21,7 @@ export default ({ user, sp }: Props) => {
 
   return (
       <>
-	{sp && <Separator />}
+	{sp && <Separator/>}
 	<Link to="/users/settings"
 	      className={className}>
 	  {user.name || '名もなきニジラー'}

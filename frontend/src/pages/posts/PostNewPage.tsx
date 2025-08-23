@@ -20,7 +20,7 @@ type Props = { user: User | null }
 
 export default ({ user }: Props) => {
   if (!(['admin', 'member'].some (r => user?.role === r)))
-    return <Forbidden />
+    return <Forbidden/>
 
   const navigate = useNavigate ()
 
@@ -125,7 +125,7 @@ export default ({ user }: Props) => {
 		   value={url}
 		   onChange={e => setURL (e.target.value)}
 		   className="w-full border p-2 rounded"
-		   onBlur={handleURLBlur} />
+		   onBlur={handleURLBlur}/>
 	  </div>
 
 	  {/* タイトル */}
@@ -141,7 +141,7 @@ export default ({ user }: Props) => {
 		   value={title}
 		   placeholder={titleLoading ? 'Loading...' : ''}
 		   onChange={ev => setTitle (ev.target.value)}
-		   disabled={titleAutoFlg} />
+		   disabled={titleAutoFlg}/>
 	  </div>
 
 	  {/* サムネール */}
@@ -169,11 +169,11 @@ export default ({ user }: Props) => {
 			     setThumbnailFile (file)
 			     setThumbnailPreview (URL.createObjectURL (file))
 			   }
-		       }} />)}
+		       }}/>)}
 	    {thumbnailPreview && (
 		<img src={thumbnailPreview}
 		     alt="preview"
-		     className="mt-2 max-h-48 rounded border" />)}
+		     className="mt-2 max-h-48 rounded border"/>)}
 	  </div>
 
 	  {/* タグ */}
@@ -181,7 +181,7 @@ export default ({ user }: Props) => {
 	  <div>
 	    <Label>タグ</Label>
 	    <TextArea value={tags}
-		      onChange={ev => setTags (ev.target.value)} />
+		      onChange={ev => setTags (ev.target.value)}/>
 	  </div>
 
 	  {/* 送信 */}

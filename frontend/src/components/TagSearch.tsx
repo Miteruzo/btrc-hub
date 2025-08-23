@@ -93,10 +93,10 @@ const TagSearch: React.FC = () => {
                onFocus={() => setSuggestionsVsbl (true)}
                onBlur={() => setSuggestionsVsbl (false)}
                onKeyDown={handleKeyDown}
-               className="w-full px-3 py-2 border rounded dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+               className="w-full px-3 py-2 border rounded dark:border-gray-600 dark:bg-gray-800 dark:text-white"/>
         <TagSearchBox suggestions={suggestionsVsbl && suggestions.length ? suggestions : [] as Tag[]}
                       activeIndex={activeIndex}
-                      onSelect={handleTagSelect} />
+                      onSelect={handleTagSelect}/>
       </div>)
 }
 

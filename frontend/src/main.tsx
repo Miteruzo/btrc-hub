@@ -8,5 +8,5 @@ const helmetContext = { }
 
 createRoot (document.getElementById ('root')!).render (
     <HelmetProvider context={helmetContext}>
-      <App />
+      <App/>
     </HelmetProvider>)
