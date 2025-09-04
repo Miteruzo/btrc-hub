@@ -15,9 +15,9 @@ export default (() => {
   const location = useLocation ()
   const navigate = useNavigate ()
 
+  const [activeIndex, setActiveIndex] = useState (-1)
   const [search, setSearch] = useState ('')
   const [suggestions, setSuggestions] = useState<Tag[]> ([])
-  const [activeIndex, setActiveIndex] = useState (-1)
   const [suggestionsVsbl, setSuggestionsVsbl] = useState (false)
 
   const whenChanged = async (ev: React.ChangeEvent<HTMLInputElement>) => {
@@ -33,7 +33,7 @@ export default (() => {
     const res = await axios.get (`${ API_BASE_URL }/tags/autocomplete`, { params: { q } })
     const data = res.data as Tag[]
     setSuggestions (data)
-    if (suggestions.length)
+    if (suggestions.length > 0)
       setSuggestionsVsbl (true)
   }
 

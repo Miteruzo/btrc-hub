@@ -127,7 +127,7 @@ export default () => {
 		  }}/>)
 	       : !(loading) && '広場には何もありませんよ．'}
 	      {loading && 'Loading...'}
-	      <div ref={loaderRef} className="h-12"></div>
+	      <div ref={loaderRef} className="h-12"/>
 	    </Tab>
 	    {tags.length === 1 && (
 		<Tab name="Wiki">
